@@ -110,8 +110,42 @@ export const ingredientes = [
     proteinas: 6.4,
     grasas: 0.5,
     carbohidratos: 33
+},
+{
+    id: 11,
+    nombre: "Cebolla",
+    categoria: "Frescos",
+    kcal: 78,
+    descripcion: "Verdura",
+    cantidadCasa: "2 grandes",
+    proteinas: 2.4,
+    grasas: 0.1,
+    carbohidratos: 22
 }
 ];
+
+export function numerarDespensa(lista) {
+    if (!Array.isArray(lista)) {
+        return { ingredientes: 0, agotados: 0 };
+    }
+
+    let agotados = 0;
+
+    for (const ingrediente of lista) {
+        const estado = ingrediente?.cantidadCasa;
+        if (typeof estado !== "string") {
+            continue;
+        }
+        if (estado.trim().toLowerCase() === "agotado") {
+            agotados++;
+        }
+    }
+
+    return {
+        ingredientes: lista.length,
+        agotados
+    };
+}
 
 export const recetas = [
 {

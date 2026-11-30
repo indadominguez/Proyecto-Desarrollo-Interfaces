@@ -1,6 +1,6 @@
 // js/main.js
 
-import { ingredientes, recetas } from "./datos.js";
+import { ingredientes, recetas, numerarDespensa} from "./datos.js";
 import {
     crearTarjetaIngrediente,
     crearTarjetaReceta,
@@ -115,7 +115,12 @@ function iniciarPagina() {
     const pagina = document.body.dataset.page;
 
     if (pagina === "ingredientes") {
-        pintarIngredientes(ingredientes);
+    const resumen = numerarDespensa(ingredientes);
+    const resumenDespensa = document.querySelector("#resumen-despensa");
+    if (resumenDespensa) {
+        resumenDespensa.textContent = `${resumen.ingredientes} ingredientes en total · ${resumen.agotados} agotados`;
+    }
+    pintarIngredientes(ingredientes);
     } else if (pagina === "recetas") {
         pintarRecetas(recetas);
     } else if (pagina === "registro") {
