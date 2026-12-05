@@ -49,21 +49,12 @@ function limpiarHTML(contenedor) {
     }
 }
 
-function pintarIngredientes(lista) {
-    if (!listadoIngredientes) return;
-    limpiarHTML(listadoIngredientes);
+function pintarListado(contenedor, lista, crearTarjeta) {
+    if (!contenedor) return;
+    limpiarHTML(contenedor);
 
-    lista.forEach((ingrediente) => {
-        listadoIngredientes.append(crearTarjetaIngrediente(ingrediente));
-    });
-}
-
-function pintarRecetas(lista) {
-    if (!listadoRecetas) return;
-    limpiarHTML(listadoRecetas);
-
-    lista.forEach((receta) => {
-        listadoRecetas.append(crearTarjetaReceta(receta));
+    lista.forEach((elemento) => {
+        contenedor.append(crearTarjeta(elemento));
     });
 }
 
@@ -115,18 +106,20 @@ function iniciarPagina() {
     const pagina = document.body.dataset.page;
 
     if (pagina === "ingredientes") {
-    const resumen = numerarDespensa(ingredientes);
-    const resumenDespensa = document.querySelector("#resumen-despensa");
-    if (resumenDespensa) {
-        resumenDespensa.textContent = `${resumen.ingredientes} ingredientes en total · ${resumen.agotados} agotados`;
-    }
-    pintarIngredientes(ingredientes);
+        const resumen = numerarDespensa(ingredientes);
+        const resumenDespensa = document.querySelector("#resumen-despensa");
+        if (resumenDespensa) {
+            resumenDespensa.textContent = `${resumen.ingredientes} ingredientes en total · ${resumen.agotados} agotados`;
+        }
+        pintarListado(listadoIngredientes, ingredientes, crearTarjetaIngrediente);
     } else if (pagina === "recetas") {
-        pintarRecetas(recetas);
+        pintarListado(listadoRecetas, recetas, crearTarjetaReceta);
     } else if (pagina === "registro") {
         iniciarRegistro();
     } else if (pagina === "contacto") {
         iniciarContacto();
     }
 }
+
+
 
