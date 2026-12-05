@@ -5,7 +5,14 @@
   "main": "index.js",
   "scripts": {
     "lint": "eslint .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "api": "json-server --watch db.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "json-server": "^0.17.4"
   },
   "repository": {
     "type": "git",
@@ -17,10 +24,5 @@
   "bugs": {
     "url": "https://github.com/indadominguez/Proyecto-Desarrollo-Interfaces/issues"
   },
-  "homepage": "https://github.com/indadominguez/Proyecto-Desarrollo-Interfaces#readme",
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0"
-  }
+  "homepage": "https://github.com/indadominguez/Proyecto-Desarrollo-Interfaces#readme"
 }
