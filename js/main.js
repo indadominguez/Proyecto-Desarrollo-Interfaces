@@ -1,6 +1,8 @@
 // js/main.js
+// Punto de entrada de la aplicación. Orquesta la carga de datos desde la API,
+// el renderizado de listados y detalles, y la navegación entre páginas.
 
-import { ingredientes, recetas, numerarDespensa} from "./datos.js";
+import { obtenerTodos } from "./almacen.js";
 import {
     crearTarjetaIngrediente,
     crearTarjetaReceta,
@@ -17,31 +19,37 @@ const detalleIngrediente = document.querySelector("#detalle-ingrediente");
 const detalleReceta = document.querySelector("#detalle-receta");
 const enlacesMenu = document.querySelectorAll(".barra-lateral__enlace");
 
-// Listeners
-document.addEventListener("DOMContentLoaded", () => {
-    marcarMenu();
-    iniciarPagina();
-});
+// Contenedores de estado (se crean dinámicamente en la página de ingredientes)
+let contenedorCargando;
+let contenedorError;
+let inputBusqueda;
+let filtroCategoria;
+let selectOrden;
 
-if (listadoIngredientes) {
-    listadoIngredientes.addEventListener("click", (e) => {
-        const tarjeta = e.target.closest(".tarjeta");
-        if (!tarjeta) return;
+// Estado
+let ingredientes = [];
+let recetas = [];
 
-        mostrarDetalleIngrediente(tarjeta.dataset.id);
-    });
+function numerarDespensa(lista) {
+    if (!Array.isArray(lista)) {
+        return { ingredientes: 0, agotados: 0 };
+    }
+
+    let agotados = 0;
+    for (const ingrediente of lista) {
+        const estado = ingrediente?.cantidadCasa;
+        if (typeof estado !== "string") continue;
+        if (estado.trim().toLowerCase() === "agotado") {
+            agotados++;
+        }
+    }
+    return { ingredientes: lista.length, agotados };
 }
 
-if (listadoRecetas) {
-    listadoRecetas.addEventListener("click", (e) => {
-        const tarjeta = e.target.closest(".tarjeta");
-        if (!tarjeta) return;
+// ---------------------------------------------------------------------------
+// Utilidades de renderizado
+// ---------------------------------------------------------------------------
 
-        mostrarDetalleReceta(tarjeta.dataset.id);
-    });
-}
-
-// Limpieza y renderizado
 function limpiarHTML(contenedor) {
     if (!contenedor) return;
     while (contenedor.firstChild) {
@@ -67,7 +75,6 @@ function pintarDetalle(contenedor, nodoDetalle) {
     contenedor.append(nodoDetalle);
 }
 
-// Detalle y arranque
 function marcarTarjetaActiva(contenedor, id) {
     if (!contenedor) return;
     const tarjetas = contenedor.querySelectorAll(".tarjeta");
@@ -102,24 +109,201 @@ function marcarMenu() {
     });
 }
 
-function iniciarPagina() {
-    const pagina = document.body.dataset.page;
+// ---------------------------------------------------------------------------
+// Estados de carga y error (listado de ingredientes)
+// ---------------------------------------------------------------------------
 
-    if (pagina === "ingredientes") {
+function mostrarCargando(mostrar) {
+    if (!contenedorCargando) return;
+    contenedorCargando.hidden = !mostrar;
+}
+
+function mostrarErrorServidor(mensaje) {
+    if (!contenedorError) return;
+    contenedorError.textContent = mensaje;
+    contenedorError.hidden = false;
+}
+
+function ocultarErrorServidor() {
+    if (!contenedorError) return;
+    contenedorError.hidden = true;
+}
+
+// ---------------------------------------------------------------------------
+// Búsqueda, filtro y ordenación (resueltos por el servidor)
+// ---------------------------------------------------------------------------
+
+function construirParametros() {
+    const parametros = new URLSearchParams();
+
+    const texto = inputBusqueda ? inputBusqueda.value.trim() : "";
+    if (texto) {
+        parametros.set("q", texto);
+    }
+
+    const categoria = filtroCategoria ? filtroCategoria.value : "";
+    if (categoria) {
+        parametros.set("categoria", categoria);
+    }
+
+    const orden = selectOrden ? selectOrden.value : "";
+    if (orden) {
+        const [campo, direccion] = orden.split(":");
+        parametros.set("_sort", campo);
+        parametros.set("_order", direccion);
+    }
+
+    return parametros;
+}
+
+async function cargarIngredientes() {
+    if (!listadoIngredientes) return;
+
+    mostrarCargando(true);
+    ocultarErrorServidor();
+
+    try {
+        const parametros = construirParametros();
+        ingredientes = await obtenerTodos("ingredientes", parametros);
+        pintarListado(listadoIngredientes, ingredientes, crearTarjetaIngrediente);
+
         const resumen = numerarDespensa(ingredientes);
         const resumenDespensa = document.querySelector("#resumen-despensa");
         if (resumenDespensa) {
             resumenDespensa.textContent = `${resumen.ingredientes} ingredientes en total · ${resumen.agotados} agotados`;
         }
-        pintarListado(listadoIngredientes, ingredientes, crearTarjetaIngrediente);
-    } else if (pagina === "recetas") {
+
+        if (ingredientes.length === 0) {
+            mostrarErrorServidor("No se encontraron ingredientes con esos criterios.");
+        }
+    } catch (error) {
+        console.error(error);
+        mostrarErrorServidor("No se pudo conectar con el servidor. Inténtalo de nuevo más tarde.");
+        limpiarHTML(listadoIngredientes);
+    } finally {
+        mostrarCargando(false);
+    }
+}
+
+async function cargarRecetas() {
+    if (!listadoRecetas) return;
+
+    mostrarCargando(true);
+    ocultarErrorServidor();
+
+    try {
+        recetas = await obtenerTodos("recetas");
         pintarListado(listadoRecetas, recetas, crearTarjetaReceta);
+    } catch (error) {
+        console.error(error);
+        mostrarErrorServidor("No se pudo conectar con el servidor. Inténtalo de nuevo más tarde.");
+        limpiarHTML(listadoRecetas);
+    } finally {
+        mostrarCargando(false);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Ayuda (fichero de texto cargado con fetch y response.text())
+// ---------------------------------------------------------------------------
+
+async function cargarAyuda() {
+    try {
+        const respuesta = await fetch("ayuda.txt");
+        if (respuesta.ok) {
+            const texto = await respuesta.text();
+            const contenedor = document.querySelector("#contenido-ayuda");
+            if (contenedor) {
+                contenedor.textContent = texto;
+            }
+        }
+    } catch {
+        // Si falla la ayuda, no es crítico: la app sigue funcionando.
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Arranque de página
+// ---------------------------------------------------------------------------
+
+async function iniciarPagina() {
+    const pagina = document.body.dataset.page;
+
+    if (pagina === "ingredientes") {
+        await cargarIngredientes();
+    } else if (pagina === "recetas") {
+        await cargarRecetas();
     } else if (pagina === "registro") {
         iniciarRegistro();
     } else if (pagina === "contacto") {
         iniciarContacto();
     }
+
+    // Cargar ayuda solo en la página de inicio
+    if (pagina === "inicio") {
+        await cargarAyuda();
+    }
 }
 
+// ---------------------------------------------------------------------------
+// Listeners
+// ---------------------------------------------------------------------------
 
+document.addEventListener("DOMContentLoaded", async () => {
+    marcarMenu();
+    await iniciarPagina();
 
+    // Conectar controles de búsqueda/filtro/orden solo en la página de ingredientes
+    if (document.body.dataset.page === "ingredientes") {
+        inputBusqueda = document.querySelector("#busqueda-ingredientes");
+        filtroCategoria = document.querySelector("#filtro-categoria");
+        selectOrden = document.querySelector("#orden-ingredientes");
+        contenedorCargando = document.querySelector("#cargando-ingredientes");
+        contenedorError = document.querySelector("#error-ingredientes");
+
+        // Rellenar categorías del filtro con los datos ya cargados
+        if (filtroCategoria) {
+            const categorias = [...new Set(ingredientes.map((ing) => ing.categoria))];
+            categorias.forEach((cat) => {
+                const opcion = document.createElement("option");
+                opcion.value = cat;
+                opcion.textContent = cat;
+                filtroCategoria.append(opcion);
+            });
+        }
+
+        if (listadoIngredientes) {
+            listadoIngredientes.addEventListener("click", (e) => {
+                const tarjeta = e.target.closest(".tarjeta");
+                if (!tarjeta) return;
+                mostrarDetalleIngrediente(tarjeta.dataset.id);
+            });
+        }
+
+        if (inputBusqueda) {
+            inputBusqueda.addEventListener("input", () => {
+                cargarIngredientes();
+            });
+        }
+
+        if (filtroCategoria) {
+            filtroCategoria.addEventListener("change", () => {
+                cargarIngredientes();
+            });
+        }
+
+        if (selectOrden) {
+            selectOrden.addEventListener("change", () => {
+                cargarIngredientes();
+            });
+        }
+    }
+
+    if (listadoRecetas) {
+        listadoRecetas.addEventListener("click", (e) => {
+            const tarjeta = e.target.closest(".tarjeta");
+            if (!tarjeta) return;
+            mostrarDetalleReceta(tarjeta.dataset.id);
+        });
+    }
+});

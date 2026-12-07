@@ -1,0 +1,27 @@
+Ayuda de EatBens
+
+Bienvenido/a a EatBens, tu aplicación para planificar menús, controlar la despensa y consultar recetas.
+
+¿Qué puedes hacer aquí?
+
+- Consultar el listado de ingredientes de tu despensa con su información nutricional.
+- Explorar el catálogo de recetas y ver los ingredientes que necesita cada una.
+- Crear tu cuenta y gestionar tus datos de usuario.
+- Enviarnos un mensaje a través del formulario de contacto.
+
+Datos del servidor
+
+Esta aplicación ahora lee y guarda los datos en un servidor json-server en lugar de guardarlos en el navegador. Eso significa que:
+- Los datos se sincronizan si accedes desde otro sitio (siempre que usen la misma API).
+- Si el servidor no está disponible, verás un mensaje de error y podrás intentar de nuevo más tarde.
+- El listado de ingredientes se puede buscar, filtrar por categoría y ordenar.
+
+Inicio de sesión
+
+Para acceder, introduce tu nombre de usuario y tu correo electrónico. No se pide contraseña porque los datos de acceso se validan contra el servidor.
+
+Si no tienes cuenta, puedes crear una desde el formulario de registro.
+
+Soporte
+
+Si tienes cualquier problema, escríbenos a través del formulario de contacto y te responderemos a la mayor brevedad.

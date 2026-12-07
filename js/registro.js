@@ -1,7 +1,14 @@
 // js/registro.js
 // Formulario de registro de usuarios y vista «Usuarios registrados».
+// Ahora lee y guarda los usuarios a través de la API (almacen.js).
 
-import { borrar } from "./almacen.js";
+import {
+    obtenerTodos,
+    obtenerPorId,
+    crear,
+    actualizar,
+    borrar
+} from "./almacen.js";
 import {
     validarRequerido,
     validarLongitud,
@@ -15,35 +22,6 @@ import {
 import { crearElementoUsuario } from "./ui.js";
 
 const COLECCION = "usuarios";
-const CLAVE = "eatbens:usuarios";
-
-function leerUsuarios() {
-    try {
-        const contenido = localStorage.getItem(CLAVE);
-        if (!contenido) return [];
-
-        const datos = JSON.parse(contenido);
-        return Array.isArray(datos) ? datos : [];
-    } catch {
-        return [];
-    }
-}
-
-function guardarUsuarios(usuarios) {
-    localStorage.setItem(CLAVE, JSON.stringify(usuarios));
-}
-
-function generarId() {
-    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-        return crypto.randomUUID();
-    }
-
-    return `id-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-}
-
-function buscarUsuario(id) {
-    return leerUsuarios().find((usuario) => String(usuario.id) === String(id)) || null;
-}
 
 const controles = {
     usuario: null,
@@ -66,6 +44,22 @@ let cancelar;
 let seguridad;
 let botonEnviar;
 let campos = [];
+
+async function leerUsuarios() {
+    try {
+        return await obtenerTodos(COLECCION);
+    } catch {
+        return [];
+    }
+}
+
+async function buscarUsuario(id) {
+    try {
+        return await obtenerPorId(COLECCION, id);
+    } catch {
+        return null;
+    }
+}
 
 function iniciarRegistro() {
     formulario = document.querySelector("#formulario-registro");
@@ -118,7 +112,7 @@ function iniciarRegistro() {
     pintarUsuarios();
 }
 
-function manejarEnvio(evento) {
+async function manejarEnvio(evento) {
     evento.preventDefault();
 
     const esEdicion = idOculto.value !== "";
@@ -136,36 +130,25 @@ function manejarEnvio(evento) {
         condiciones: controles.condiciones.checked
     };
 
-    if (esEdicion) {
-        const usuarios = leerUsuarios();
-        const indice = usuarios.findIndex((usuario) => String(usuario.id) === String(idOculto.value));
-
-        if (indice !== -1) {
-            usuarios[indice] = {
-                ...usuarios[indice],
+    try {
+        if (esEdicion) {
+            await actualizar(COLECCION, idOculto.value, datos);
+            estado.textContent = "Usuario actualizado correctamente.";
+        } else {
+            // La contraseña se valida, pero no forma parte del dato guardado.
+            await crear(COLECCION, {
                 ...datos,
-                id: usuarios[indice].id
-            };
-            guardarUsuarios(usuarios);
+                creadoEn: new Date().toISOString()
+            });
+            estado.textContent = "Cuenta creada correctamente.";
         }
-    } else {
-        // La contraseña se valida, pero no forma parte del dato guardado.
-        const usuarios = leerUsuarios();
 
-        usuarios.push({
-            ...datos,
-            id: generarId(),
-            creadoEn: new Date().toISOString()
-        });
-        guardarUsuarios(usuarios);
+        reiniciarFormulario();
+        await pintarUsuarios();
+    } catch (error) {
+        console.error(error);
+        estado.textContent = "No se pudo guardar el usuario. Inténtalo de nuevo más tarde.";
     }
-
-    reiniciarFormulario();
-    pintarUsuarios();
-
-    estado.textContent = esEdicion
-        ? "Usuario actualizado correctamente."
-        : "Cuenta creada correctamente.";
 }
 
 function validarFormulario(esEdicion) {
@@ -264,7 +247,7 @@ function obtenerEtiqueta(campo) {
         : "Este campo";
 }
 
-function manejarAccionUsuario(evento) {
+async function manejarAccionUsuario(evento) {
     const boton = evento.target.closest("button[data-accion]");
     if (!boton) return;
 
@@ -274,14 +257,14 @@ function manejarAccionUsuario(evento) {
     const id = articulo.dataset.id;
 
     if (boton.dataset.accion === "editar") {
-        cargarUsuario(id);
+        await cargarUsuario(id);
     } else if (boton.dataset.accion === "borrar") {
-        eliminarUsuario(id);
+        await eliminarUsuario(id);
     }
 }
 
-function cargarUsuario(id) {
-    const usuario = buscarUsuario(id);
+async function cargarUsuario(id) {
+    const usuario = await buscarUsuario(id);
     if (!usuario) return;
 
     idOculto.value = usuario.id;
@@ -305,8 +288,8 @@ function cargarUsuario(id) {
     controles.usuario.focus({ preventScroll: true });
 }
 
-function eliminarUsuario(id) {
-    const usuario = buscarUsuario(id);
+async function eliminarUsuario(id) {
+    const usuario = await buscarUsuario(id);
     if (!usuario) return;
 
     const confirmado = window.confirm(
@@ -315,20 +298,25 @@ function eliminarUsuario(id) {
 
     if (!confirmado) return;
 
-    borrar(COLECCION, id);
+    try {
+        await borrar(COLECCION, id);
 
-    if (idOculto.value === id) {
-        reiniciarFormulario();
+        if (idOculto.value === id) {
+            reiniciarFormulario();
+        }
+
+        await pintarUsuarios();
+        estado.textContent = "Usuario eliminado correctamente.";
+    } catch (error) {
+        console.error(error);
+        estado.textContent = "No se pudo eliminar el usuario. Inténtalo de nuevo más tarde.";
     }
-
-    pintarUsuarios();
-    estado.textContent = "Usuario eliminado correctamente.";
 }
 
-function pintarUsuarios() {
+async function pintarUsuarios() {
     if (!listado) return;
 
-    const usuarios = leerUsuarios();
+    const usuarios = await leerUsuarios();
     listado.replaceChildren();
 
     usuarios.forEach((usuario) => {

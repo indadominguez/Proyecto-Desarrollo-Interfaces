@@ -1,7 +1,14 @@
 // js/contacto.js
-// Formulario de contacto y vista «Mensajes enviados».
+// Formulario de contacto y vista «Mensajes enviados`.
+// Ahora lee y guarda los mensajes a través de la API (almacen.js).
+// La cookie del formulario de contacto se queda como estaba.
 
-import { borrar } from "./almacen.js";
+import {
+    obtenerTodos,
+    obtenerPorId,
+    crear,
+    borrar
+} from "./almacen.js";
 import {
     validarRequerido,
     validarLongitud,
@@ -11,36 +18,23 @@ import {
 import { crearElementoMensaje } from "./ui.js";
 
 const COLECCION = "mensajes";
-const CLAVE = "eatbens:mensajes";
 const COOKIE_CONTACTO = "eatbens_ultimo_contacto";
 const DIAS_COOKIE = 365;
 
-function leerMensajes() {
+async function leerMensajes() {
     try {
-        const contenido = localStorage.getItem(CLAVE);
-        if (!contenido) return [];
-
-        const datos = JSON.parse(contenido);
-        return Array.isArray(datos) ? datos : [];
+        return await obtenerTodos(COLECCION);
     } catch {
         return [];
     }
 }
 
-function guardarMensajes(mensajes) {
-    localStorage.setItem(CLAVE, JSON.stringify(mensajes));
-}
-
-function generarId() {
-    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-        return crypto.randomUUID();
+async function buscarMensaje(id) {
+    try {
+        return await obtenerPorId(COLECCION, id);
+    } catch {
+        return null;
     }
-
-    return `id-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-}
-
-function buscarMensaje(id) {
-    return leerMensajes().find((mensaje) => String(mensaje.id) === String(id)) || null;
 }
 
 const controles = {
@@ -123,7 +117,7 @@ function iniciarContacto() {
     pintarMensajes();
 }
 
-function manejarEnvio(evento) {
+async function manejarEnvio(evento) {
     evento.preventDefault();
 
     const primerInvalido = validarFormulario();
@@ -145,19 +139,22 @@ function manejarEnvio(evento) {
         enviadoEn: new Date().toISOString()
     };
 
-    const mensajes = leerMensajes();
-    mensajes.push({ ...mensaje, id: generarId() });
-    guardarMensajes(mensajes);
+    try {
+        await crear(COLECCION, mensaje);
 
-    guardarCookieContacto(mensaje.nombre, mensaje.correo);
+        guardarCookieContacto(mensaje.nombre, mensaje.correo);
 
-    reiniciarFormulario();
-    pintarMensajes();
+        reiniciarFormulario();
+        await pintarMensajes();
 
-    estadoFormulario.textContent = "Mensaje enviado correctamente.";
+        estadoFormulario.textContent = "Mensaje enviado correctamente.";
 
-    if (estadoMensajes) {
-        estadoMensajes.textContent = "";
+        if (estadoMensajes) {
+            estadoMensajes.textContent = "";
+        }
+    } catch (error) {
+        console.error(error);
+        estadoFormulario.textContent = "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.";
     }
 }
 
@@ -319,18 +316,18 @@ function rellenarDesdeCookie() {
     }
 }
 
-function manejarAccionMensaje(evento) {
+async function manejarAccionMensaje(evento) {
     const boton = evento.target.closest('button[data-accion="borrar"]');
     if (!boton) return;
 
     const articulo = boton.closest(".mensaje");
     if (!articulo) return;
 
-    eliminarMensaje(articulo.dataset.id);
+    await eliminarMensaje(articulo.dataset.id);
 }
 
-function eliminarMensaje(id) {
-    const mensaje = buscarMensaje(id);
+async function eliminarMensaje(id) {
+    const mensaje = await buscarMensaje(id);
     if (!mensaje) return;
 
     const confirmado = window.confirm(
@@ -339,18 +336,25 @@ function eliminarMensaje(id) {
 
     if (!confirmado) return;
 
-    borrar(COLECCION, id);
-    pintarMensajes();
+    try {
+        await borrar(COLECCION, id);
+        await pintarMensajes();
 
-    if (estadoMensajes) {
-        estadoMensajes.textContent = "Mensaje eliminado correctamente.";
+        if (estadoMensajes) {
+            estadoMensajes.textContent = "Mensaje eliminado correctamente.";
+        }
+    } catch (error) {
+        console.error(error);
+        if (estadoMensajes) {
+            estadoMensajes.textContent = "No se pudo eliminar el mensaje. Inténtalo de nuevo más tarde.";
+        }
     }
 }
 
-function pintarMensajes() {
+async function pintarMensajes() {
     if (!listado) return;
 
-    const mensajes = leerMensajes().slice().reverse();
+    const mensajes = (await leerMensajes()).slice().reverse();
     listado.replaceChildren();
 
     mensajes.forEach((mensaje) => {

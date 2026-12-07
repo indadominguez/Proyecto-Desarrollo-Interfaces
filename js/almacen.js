@@ -1,38 +1,73 @@
 // js/almacen.js
-// Solo se implementa borrar. El resto de funciones se dejan vacías a propósito.
+// Capa de acceso a datos mediante fetch contra json-server (API REST).
+// Todas las funciones son asíncronas y lanzan errores si el servidor responde mal.
 
-/* eslint-disable no-unused-vars */
-function obtenerTodos(coleccion) {
-}
+const URL_API = 'http://localhost:3000';
 
-function obtenerPorId(coleccion, id) {
-}
+async function obtenerTodos(coleccion, parametros) {
+    let url = `${URL_API}/${coleccion}`;
 
-function crear(coleccion, dato) {
-}
-
-function actualizar(coleccion, id, dato) {
-}
-/* eslint-enable no-unused-vars */
-
-function borrar(coleccion, id) {
-    const clave = `eatbens:${coleccion}`;
-
-    try {
-        const contenido = localStorage.getItem(clave);
-        const datos = contenido ? JSON.parse(contenido) : [];
-
-        if (!Array.isArray(datos)) return false;
-
-        const restantes = datos.filter((elemento) => String(elemento.id) !== String(id));
-
-        if (restantes.length === datos.length) return false;
-
-        localStorage.setItem(clave, JSON.stringify(restantes));
-        return true;
-    } catch {
-        return false;
+    if (parametros instanceof URLSearchParams && parametros.toString()) {
+        url += `?${parametros.toString()}`;
     }
+
+    const respuesta = await fetch(url);
+
+    if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al obtener ${coleccion}`);
+    }
+
+    return respuesta.json();
+}
+
+async function obtenerPorId(coleccion, id) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`);
+
+    if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al obtener ${coleccion}/${id}`);
+    }
+
+    return respuesta.json();
+}
+
+async function crear(coleccion, dato) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dato),
+    });
+
+    if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al crear en ${coleccion}`);
+    }
+
+    return respuesta.json();
+}
+
+async function actualizar(coleccion, id, dato) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dato),
+    });
+
+    if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al actualizar ${coleccion}/${id}`);
+    }
+
+    return respuesta.json();
+}
+
+async function borrar(coleccion, id) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`, {
+        method: 'DELETE',
+    });
+
+    if (!respuesta.ok) {
+        throw new Error(`Error ${respuesta.status} al borrar ${coleccion}/${id}`);
+    }
+
+    return respuesta.json();
 }
 
 export {

@@ -34,7 +34,40 @@
                 <h2 class="listado__titulo">Tu despensa</h2>
                 <p class="listado__resumen" id="resumen-despensa"></p>
                 <p class="listado__ayuda">Pulsa un ingrediente para ver su ficha completa.</p>
+
+                <fieldset class="listado__controles">
+                    <legend class="listado__etiqueta">Filtrar y ordenar</legend>
+                    <p class="listado__campo">
+                        <label class="listado__etiqueta" for="busqueda-ingredientes">Buscar</label>
+                        <input
+                            class="listado__control"
+                            type="search"
+                            id="busqueda-ingredientes"
+                            name="busqueda"
+                            placeholder="Buscar ingrediente por nombre…"
+                        >
+                    </p>
+                    <p class="listado__campo">
+                        <label class="listado__etiqueta" for="filtro-categoria">Categoría</label>
+                        <select class="listado__control" id="filtro-categoria" name="categoria">
+                            <option value="">Todas las categorías</option>
+                        </select>
+                    </p>
+                    <p class="listado__campo">
+                        <label class="listado__etiqueta" for="orden-ingredientes">Ordenar por</label>
+                        <select class="listado__control" id="orden-ingredientes" name="orden">
+                            <option value="nombre:asc">Nombre (A a Z)</option>
+                            <option value="nombre:desc">Nombre (Z a A)</option>
+                            <option value="kcal:asc">Calorías (menor a mayor)</option>
+                            <option value="kcal:desc">Calorías (mayor a menor)</option>
+                        </select>
+                    </p>
+                </fieldset>
             </header>
+
+            <p id="cargando-ingredientes" class="listado__cargando" hidden>Cargando ingredientes…</p>
+            <p id="error-ingredientes" class="listado__error" hidden></p>
+
             <ul class="listado__rejilla" id="listado-ingredientes"></ul>
         </section>
 
