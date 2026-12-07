@@ -110,10 +110,23 @@ function iniciarRegistro() {
 
     limpiarErrores();
     pintarUsuarios();
+
+    // Solo se puede crear o editar usuarios con sesión iniciada
+    const tieneSesion = sessionStorage.getItem("usuarioEatBens");
+    if (!tieneSesion) {
+        botonEnviar.disabled = true;
+        estado.textContent = "Debes iniciar sesión para crear o editar usuarios.";
+    }
 }
 
 async function manejarEnvio(evento) {
     evento.preventDefault();
+
+    const tieneSesion = sessionStorage.getItem("usuarioEatBens");
+    if (!tieneSesion) {
+        estado.textContent = "Debes iniciar sesión para crear o editar usuarios.";
+        return;
+    }
 
     const esEdicion = idOculto.value !== "";
     const primerInvalido = validarFormulario(esEdicion);
@@ -289,6 +302,12 @@ async function cargarUsuario(id) {
 }
 
 async function eliminarUsuario(id) {
+    const tieneSesion = sessionStorage.getItem("usuarioEatBens");
+    if (!tieneSesion) {
+        estado.textContent = "Debes iniciar sesión para borrar usuarios.";
+        return;
+    }
+
     const usuario = await buscarUsuario(id);
     if (!usuario) return;
 

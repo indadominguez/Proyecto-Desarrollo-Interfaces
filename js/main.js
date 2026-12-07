@@ -11,6 +11,7 @@ import {
 } from "./ui.js";
 import { iniciarRegistro } from "./registro.js";
 import { iniciarContacto } from "./contacto.js";
+import { iniciarSesion, actualizarCabecera } from "./login.js";
 
 // Selectores
 const listadoIngredientes = document.querySelector("#listado-ingredientes");
@@ -237,12 +238,16 @@ async function iniciarPagina() {
         iniciarRegistro();
     } else if (pagina === "contacto") {
         iniciarContacto();
+    } else if (pagina === "inicio-sesion") {
+        iniciarSesion();
     }
 
     // Cargar ayuda solo en la página de inicio
     if (pagina === "inicio") {
         await cargarAyuda();
     }
+
+    actualizarCabecera();
 }
 
 // ---------------------------------------------------------------------------
