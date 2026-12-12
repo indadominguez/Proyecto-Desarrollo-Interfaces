@@ -145,5 +145,3 @@ Este documento registra las peticiones realizadas a asistentes de Inteligencia A
 
 * **Qué se cambió:**  
   * Se reordenó la jerarquía del proyecto marcando explícitamente a Irene Flores Castro como la **Persona Principal** para que todas las decisiones de MVP, Sitemap y Wireframes se evaluaran bajo sus necesidades de velocidad y cero abrumamiento.
-
-
