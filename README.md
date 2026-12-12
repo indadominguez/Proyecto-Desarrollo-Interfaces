@@ -9,14 +9,14 @@ Aplicación web orientada a planificar menús semanales, controlar el stock de i
 ## 1. Backlog del Proyecto
 
 
-1. ~~Estructura base del proyecto:~~ ~~Configuración del repositorio con carpetas modularizadas (`css/`, `js/`), archivo `package.json` y linter ESLint sin errores.~~
-2. ~~Definición de datos de ejemplo (`datos.js`):~~ ~~Creación y exportación de las entidades relacionadas (`ingredientes` y `recetas`) con al menos 10 registros.~~
-3. ~~Menú de navegación principal (`index.html` y páginas enlazadas):~~ ~~Implementación del `<nav>` común para acceder a *Inicio*, *Ingredientes*, *Recetas*, *Registro*, *Inicio de sesión* y *Contacto*.~~
-4. ~~Listado dinámico desde JavaScript:~~ ~~Renderizado automático de las tarjetas de ingredientes y recetas recorriendo los datos mediante código modular (`ui.js` y `main.js`).~~
-5. ~~Vista de detalle interactiva:~~ ~~Visualización de la ficha completa o panel lateral al pulsar sobre un elemento del listado.~~
-6. ~~Registro de usuarios:~~ ~~Formulario con validación, contraseña no guardada y vista «Usuarios registrados» con edición y borrado.~~
-7. ~~Contacto y mensajes:~~ ~~Formulario con motivos propios de EatBens, teléfono condicional, contador de caracteres y vista «Mensajes enviados» con borrado.~~
-8. ~~Validación accesible y persistencia:~~ ~~Módulo `validacion.js`, `novalidate`, validación en `blur`/`input`, `aria-invalid`, `aria-describedby`, foco en el primer error, `localStorage` y borrado con confirmación.~~
+1. **Estructura base del proyecto:** Configuración del repositorio con carpetas modularizadas (`css/`, `js/`), archivo `package.json` y linter ESLint sin errores.
+2. **Definición de datos de ejemplo (`datos.js`):** Creación y exportación de las entidades relacionadas (`ingredientes` y `recetas`) con al menos 10 registros.
+3. **Menú de navegación principal (`index.html` y páginas enlazadas):** Implementación del `<nav>` común para acceder a *Inicio*, *Ingredientes*, *Recetas*, *Registro*, *Inicio de sesión* y *Contacto*.
+4. **Listado dinámico desde JavaScript:** Renderizado automático de las tarjetas de ingredientes y recetas recorriendo los datos mediante código modular (`ui.js` y `main.js`).
+5. **Vista de detalle interactiva:** Visualización de la ficha completa o panel lateral al pulsar sobre un elemento del listado.
+6. **Registro de usuarios:** Formulario con validación, contraseña no guardada y vista «Usuarios registrados» con edición y borrado.
+7. **Contacto y mensajes:** Formulario con motivos propios de EatBens, teléfono condicional, contador de caracteres y vista «Mensajes enviados» con borrado.
+8. **Validación accesible y persistencia:** Módulo `validacion.js`, `novalidate`, validación en `blur`/`input`, `aria-invalid`, `aria-describedby`, foco en el primer error, `localStorage` y borrado con confirmación.**
 9. **Persistencia en servidor con json-server:** Sustitución de `localStorage` por una API falsa con `db.json` y las cinco funciones de `almacen.js` usando `fetch` y `async/await`.
 10. **Asincronía y estados visibles:** `async/await` en todas las llamadas, estados de "cargando", lista vacía y error de servidor al listar, guardar y borrar.
 11. **Búsqueda, filtro y ordenación:** Buscador de texto, filtro por categoría y ordenación resueltos por el servidor con `URLSearchParams`, combinables entre sí.

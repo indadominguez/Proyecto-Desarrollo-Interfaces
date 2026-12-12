@@ -102,6 +102,14 @@ function iniciarContacto() {
         });
     });
 
+    controles.telefono.addEventListener("blur", () => {
+        const telefono = controles.telefono.value.trim();
+        const errorTelefono = document.getElementById("error-contacto-telefono");
+        if (telefono && (!errorTelefono || errorTelefono.textContent === "")) {
+            guardarCookieContacto();
+        }
+    });
+
     controles.motivo.addEventListener("change", () => {
         tocados.add(controles.motivo);
         validarYMostrar(controles.motivo);
@@ -142,7 +150,7 @@ async function manejarEnvio(evento) {
     try {
         await crear(COLECCION, mensaje);
 
-        guardarCookieContacto(mensaje.nombre, mensaje.correo);
+        guardarCookieContacto();
 
         reiniciarFormulario();
         await pintarMensajes();
@@ -278,12 +286,24 @@ function manejarPreferencia() {
     validarYMostrar(controles.telefono);
 }
 
-function guardarCookieContacto(nombre, correo) {
-    const datos = encodeURIComponent(JSON.stringify({ nombre, correo }));
+function guardarCookieContacto() {
+    const datos = {};
+
+    if (controles.nombre && controles.nombre.value.trim()) {
+        datos.nombre = controles.nombre.value.trim();
+    }
+    if (controles.correo && controles.correo.value.trim()) {
+        datos.correo = controles.correo.value.trim();
+    }
+    if (controles.telefono && controles.telefono.value.trim()) {
+        datos.telefono = controles.telefono.value.trim();
+    }
+
+    const valor = encodeURIComponent(JSON.stringify(datos));
     const caducidad = new Date();
     caducidad.setDate(caducidad.getDate() + DIAS_COOKIE);
 
-    document.cookie = `${COOKIE_CONTACTO}=${datos}; expires=${caducidad.toUTCString()}; path=/; SameSite=Lax`;
+    document.cookie = `${COOKIE_CONTACTO}=${valor}; expires=${caducidad.toUTCString()}; path=/; SameSite=Lax`;
 }
 
 function leerCookie(nombre) {
@@ -310,6 +330,10 @@ function rellenarDesdeCookie() {
 
         if (datos && typeof datos.correo === "string") {
             controles.correo.value = datos.correo;
+        }
+
+        if (datos && typeof datos.telefono === "string") {
+            controles.telefono.value = datos.telefono;
         }
     } catch {
         // Si la cookie está corrupta, se ignora y el formulario queda vacío.
@@ -382,3 +406,4 @@ function reiniciarFormulario() {
 }
 
 export { iniciarContacto };
+

@@ -29,41 +29,51 @@
             <p class="cabecera-pagina__subtitulo">Accede a tu cuenta para guardar recetas y sincronizar tu planificación.</p>
         </header>
 
-        <section class="formulario-acceso">
-            <h2 class="formulario-acceso__titulo">Formulario de acceso</h2>
-            <form class="formulario-acceso__formulario" action="#" method="post">
+        <section class="formulario-acceso" aria-labelledby="titulo-acceso">
+            <h2 class="formulario-acceso__titulo" id="titulo-acceso">Formulario de acceso</h2>
+            <form class="formulario-acceso__formulario" id="formulario-acceso" action="#" method="post" novalidate>
                 <fieldset class="formulario-acceso__grupo">
                     <legend class="formulario-acceso__leyenda">Datos de acceso</legend>
+
                     <p class="formulario-acceso__campo">
-                        <label class="formulario-acceso__etiqueta" for="correo">Correo electrónico</label>
+                        <label class="formulario-acceso__etiqueta" for="login-usuario">Nombre de usuario</label>
+                        <input
+                            class="formulario-acceso__control"
+                            type="text"
+                            id="login-usuario"
+                            name="usuario"
+                            autocomplete="username"
+                            minlength="3"
+                            maxlength="20"
+                            required
+                        >
+                        <span class="formulario-acceso__error" id="error-login-usuario"></span>
+                    </p>
+
+                    <p class="formulario-acceso__campo">
+                        <label class="formulario-acceso__etiqueta" for="login-correo">Correo electrónico</label>
                         <input
                             class="formulario-acceso__control"
                             type="email"
-                            id="correo"
+                            id="login-correo"
                             name="correo"
                             autocomplete="email"
+                            maxlength="120"
                             required
                         >
-                    </p>
-                    <p class="formulario-acceso__campo">
-                        <label class="formulario-acceso__etiqueta" for="contrasena">Contraseña</label>
-                        <input
-                            class="formulario-acceso__control"
-                            type="password"
-                            id="contrasena"
-                            name="contrasena"
-                            autocomplete="current-password"
-                            required
-                        >
+                        <span class="formulario-acceso__error" id="error-login-correo"></span>
                     </p>
                 </fieldset>
-                <p class="formulario-acceso__acciones"><button class="formulario-acceso__boton" type="submit">Entrar</button></p>
+
+                <p class="formulario-acceso__acciones">
+                    <button class="formulario-acceso__boton" type="submit">Entrar</button>
+                </p>
+
+                <p class="formulario-acceso__estado" id="estado-acceso" role="status"></p>
             </form>
+
             <p class="formulario-acceso__nota">
                 ¿Todavía no tienes cuenta? <a href="registro.html">Crear una cuenta</a>.
-            </p>
-            <p class="formulario-acceso__nota">
-                La conexión con el sistema de acceso se implementará en la siguiente fase.
             </p>
         </section>
     </main>
