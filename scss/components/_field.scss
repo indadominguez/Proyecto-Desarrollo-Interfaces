@@ -1,0 +1,75 @@
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.field__label {
+    font-size: var(--body-size);
+    font-weight: var(--body-weight);
+    color: var(--color-on-surface);
+}
+
+.field__control {
+    width: 100%;
+    padding: var(--space-2) var(--space-3, calc(var(--space-4) / 2));
+    font-size: var(--body-size);
+    font-family: var(--font-family-base);
+    color: var(--color-on-surface);
+    background-color: var(--color-surface);
+    border: 0.0625rem solid var(--color-outline);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field__control::placeholder {
+    color: var(--color-on-surface-variant);
+    opacity: 0.7;
+}
+
+.field__control:focus-visible {
+    border-color: var(--color-primary);
+    outline: 0.125rem solid var(--color-primary);
+    outline-offset: 0.125rem;
+    box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.field__control:disabled,
+.field__control[readonly] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--color-surface-container);
+}
+
+.field__control--error,
+.field[aria-invalid="true"] .field__control {
+    border-color: var(--color-error);
+}
+
+.field__control--error:focus-visible,
+.field[aria-invalid="true"] .field__control:focus-visible {
+    outline-color: var(--color-error);
+    box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--color-error) 25%, transparent);
+}
+
+.field__help {
+    font-size: var(--caption-size);
+    color: var(--color-on-surface-variant);
+}
+
+.field__error {
+    font-size: var(--caption-size);
+    color: var(--color-error);
+}
+
+.field__control--checkbox {
+    width: auto;
+    min-width: 1.25rem;
+    min-height: 1.25rem;
+}
+
+.field__contador {
+    font-size: var(--caption-size);
+    color: var(--color-on-surface-variant);
+    text-align: right;
+}

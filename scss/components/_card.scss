@@ -1,0 +1,46 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 0.0625rem solid var(--color-outline);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: var(--elevation-1);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:focus-visible {
+    outline: 0.125rem solid var(--color-primary);
+    outline-offset: 0.125rem;
+    box-shadow: var(--elevation-2);
+}
+
+.card:hover:not(.card--activa) {
+    border-color: var(--color-outline-variant);
+    box-shadow: var(--elevation-2);
+}
+
+.card--activa {
+    border-color: var(--color-primary);
+    box-shadow: var(--elevation-2);
+    background-color: var(--color-primary-container);
+}
+
+.card:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Container query: la tarjeta aparece en listados anchos y en laterales estrechos */
+@container (min-width: 32rem) {
+    .card {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-4);
+    }
+
+    .card > * + * {
+        margin-top: 0;
+    }
+}
