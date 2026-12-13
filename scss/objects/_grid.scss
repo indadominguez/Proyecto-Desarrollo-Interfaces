@@ -1,4 +1,19 @@
+@use "../settings/breakpoints" as *;
+@use "../tools/mixins" as *;
+
 .grid {
     display: grid;
     gap: var(--space-4);
+}
+
+@include from($bp-sm) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@include from($bp-md) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
