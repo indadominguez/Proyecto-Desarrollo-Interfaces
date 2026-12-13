@@ -1,0 +1,8 @@
+.stack {
+    display: flex;
+    flex-direction: column;
+}
+
+.stack > * + * {
+    margin-top: var(--space-2);
+}
