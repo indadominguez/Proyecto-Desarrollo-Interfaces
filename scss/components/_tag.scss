@@ -1,0 +1,36 @@
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    border: 0.0625rem solid var(--color-outline);
+    border-radius: var(--radius-full);
+    font-size: var(--caption-size);
+    color: var(--color-on-surface-variant);
+    background-color: var(--color-surface);
+}
+
+.tag:hover {
+    background-color: var(--color-surface-container);
+}
+
+.tag:focus-visible {
+    outline: 0.125rem solid var(--color-primary);
+    outline-offset: 0.125rem;
+}
+
+.tag--activo {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary);
+}
+
+.tag--error {
+    background-color: light-dark(#fdecea, #2d0a0a);
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.tag:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

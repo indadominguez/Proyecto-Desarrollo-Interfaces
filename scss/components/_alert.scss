@@ -1,0 +1,23 @@
+.alert {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: var(--body-size);
+    border: 0.0625rem solid transparent;
+}
+
+.alert--error {
+    background-color: light-dark(#fdecea, #2d0a0a);
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.alert--success {
+    background-color: light-dark(#e8f5e9, #1b2a1b);
+    color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.alert:focus-visible {
+    outline: 0.125rem solid var(--color-primary);
+    outline-offset: 0.125rem;
+}

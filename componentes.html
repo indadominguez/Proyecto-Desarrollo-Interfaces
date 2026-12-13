@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Componentes · EatBens</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <header class="vitrina__header">
+        <h1 class="vitrina__titulo">Componentes · EatBens</h1>
+        <p class="vitrina__subtitulo">Catálogo de componentes con variantes y estados en modo claro y oscuro.</p>
+        <div class="vitrina__acciones">
+            <button class="btn btn--secondary" id="btnModo">Modo oscuro</button>
+        </div>
+    </header>
+
+    <main class="vitrina">
+
+        <section class="vitrina__seccion">
+            <h2>Botones</h2>
+            <div class="stack">
+                <button class="btn btn--primary">Primario</button>
+                <button class="btn btn--primary" disabled>Primario desactivado</button>
+                <button class="btn btn--secondary">Secundario</button>
+                <button class="btn btn--error">Error</button>
+                <button class="btn btn--error" disabled>Error desactivado</button>
+            </div>
+        </section>
+
+        <section class="vitrina__seccion">
+            <h2>Campos de formulario</h2>
+            <div class="field">
+                <label class="field__label" for="campo-texto">Campo de texto</label>
+                <input class="field__control" type="text" id="campo-texto" placeholder="Escribe algo">
+                <span class="field__help">Texto de ayuda opcional.</span>
+            </div>
+            <div class="field">
+                <label class="field__label" for="campo-email">Correo electrónico</label>
+                <input class="field__control" type="email" id="campo-email" aria-invalid="true">
+                <span class="field__error">Introduce un correo válido.</span>
+            </div>
+            <div class="field">
+                <label class="field__label" for="campo-focus">Campo con foco</label>
+                <input class="field__control" type="text" id="campo-focus">
+            </div>
+        </section>
+
+        <section class="vitrina__seccion">
+            <h2>Tarjetas</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3>Tarjeta normal</h3>
+                    <p>Contenido de ejemplo de la tarjeta.</p>
+                </article>
+                <article class="card card--active">
+                    <h3>Tarjeta activa</h3>
+                    <p>Esta tarjeta está seleccionada.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="vitrina__seccion">
+            <h2>Navegación</h2>
+            <nav class="nav">
+                <ul class="nav__lista">
+                    <li><a href="#" class="nav__link">Inicio</a></li>
+                    <li><a href="#" class="nav__link nav__link--activo">Recetas</a></li>
+                    <li><a href="#" class="nav__link">Ingredientes</a></li>
+                    <li><a href="#" class="nav__link" disabled>Desactivado</a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <section class="vitrina__seccion">
+            <h2>Etiquetas</h2>
+            <span class="tag">Normal</span>
+            <span class="tag tag--activo">Activa</span>
+            <span class="tag tag--error">Error</span>
+        </section>
+
+        <section class="vitrina__seccion">
+            <h2>Diálogo</h2>
+            <article class="dialog">
+                <header class="dialog__panel">
+                    <h3 class="dialog__title">Título del diálogo</h3>
+                    <p class="dialog__texto">Contenido del diálogo de ejemplo.</p>
+                </header>
+                <footer class="dialog__actions">
+                    <button class="btn btn--primary">Aceptar</button>
+                    <button class="btn btn--secondary">Cancelar</button>
+                </footer>
+            </article>
+        </section>
+
+        <section class="vitrina__seccion">
+            <h2>Avisos</h2>
+            <p class="alert alert--error">Ha ocurrido un error. Inténtalo de nuevo más tarde.</p>
+            <p class="alert alert--success">Operación completada con éxito.</p>
+        </section>
+
+    </main>
+
+    <script>
+        const btn = document.getElementById('btnModo');
+        btn.addEventListener('click', () => {
+            const actual = document.documentElement.style.colorScheme;
+            document.documentElement.style.colorScheme = actual === 'dark' ? 'light' : 'dark';
+            btn.textContent = document.documentElement.style.colorScheme === 'dark' ? 'Modo claro' : 'Modo oscuro';
+        });
+    </script>
+</body>
+</html>
