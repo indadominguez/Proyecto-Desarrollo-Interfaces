@@ -7,7 +7,7 @@
     border-radius: var(--radius-lg);
     background-color: var(--color-surface);
     box-shadow: var(--elevation-1);
-    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
 }
 
 .card:focus-visible {
@@ -18,6 +18,12 @@
 
 .card:hover:not(.card--activa) {
     border-color: var(--color-outline-variant);
+    box-shadow: var(--elevation-2);
+}
+
+.card:active {
+    transform: scale(0.98);
+    border-color: var(--color-primary);
     box-shadow: var(--elevation-2);
 }
 
@@ -32,15 +38,67 @@
     cursor: not-allowed;
 }
 
+/* Tarjetas generadas por JavaScript (clase .tarjeta) - mismo componente, mismo estilo */
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 0.0625rem solid var(--color-outline);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: var(--elevation-1);
+    transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+    cursor: pointer;
+}
+
+.tarjeta:hover {
+    background-color: var(--color-surface-container);
+    border-color: var(--color-outline-variant);
+    box-shadow: var(--elevation-2);
+}
+
+.tarjeta:focus-visible {
+    outline: 0.125rem solid var(--color-primary);
+    outline-offset: 0.125rem;
+    box-shadow: var(--elevation-2);
+}
+
+.tarjeta:active {
+    transform: scale(0.98);
+    border-color: var(--color-primary);
+    box-shadow: var(--elevation-2);
+}
+
+.tarjeta--activa {
+    border-color: var(--color-primary);
+    box-shadow: var(--elevation-2);
+    background-color: var(--color-primary-container);
+}
+
+/* Detalle de ingrediente/receta generado por JavaScript */
+.detalle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 0.0625rem solid var(--color-outline);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: var(--elevation-1);
+}
+
 /* Container query: la tarjeta aparece en listados anchos y en laterales estrechos */
 @container (min-width: 32rem) {
-    .card {
+    .card,
+    .tarjeta {
         flex-direction: row;
         align-items: center;
         gap: var(--space-4);
     }
 
-    .card > * + * {
+    .card > * + *,
+    .tarjeta > * + * {
         margin-top: 0;
     }
 }

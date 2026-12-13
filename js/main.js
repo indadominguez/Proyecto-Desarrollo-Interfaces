@@ -121,5 +121,27 @@ function iniciarPagina() {
     }
 }
 
+/* Modo oscuro global: busca el botón ya inyectado en el HTML de cada página */
+function initModoOscuro() {
+    const btn = document.getElementById("btnModoOscuro");
+    if (!btn) return;
+
+    const aplicarModo = (oscuro) => {
+        document.documentElement.style.colorScheme = oscuro ? "dark" : "light";
+        btn.textContent = oscuro ? "Modo claro" : "Modo oscuro";
+    };
+
+    btn.addEventListener("click", () => {
+        const oscuro = document.documentElement.style.colorScheme === "dark";
+        aplicarModo(!oscuro);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    marcarMenu();
+    iniciarPagina();
+    initModoOscuro();
+});
+
 
 

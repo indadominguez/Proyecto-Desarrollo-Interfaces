@@ -6,6 +6,7 @@
     border: 0.0625rem solid var(--color-outline-variant);
     border-radius: var(--radius-lg);
     background-color: var(--color-surface);
+    box-shadow: var(--elevation-2);
 }
 
 .dialog__panel {
@@ -17,6 +18,7 @@
 .dialog__title {
     font-size: var(--heading-sm-size);
     font-weight: var(--heading-sm-weight);
+    color: var(--color-on-surface);
     margin: 0;
 }
 
@@ -24,6 +26,7 @@
     font-size: var(--body-size);
     margin: 0;
     color: var(--color-on-surface);
+    line-height: var(--body-line-height);
 }
 
 .dialog__actions {
@@ -39,13 +42,20 @@
     cursor: pointer;
     padding: var(--space-2);
     border-radius: var(--radius-md);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .dialog__boton-cerrar:hover {
     background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
 }
 
 .dialog__boton-cerrar:focus-visible {
     outline: 0.125rem solid var(--color-primary);
     outline-offset: 0.125rem;
+    background-color: var(--color-surface-container);
+}
+
+.dialog__boton-cerrar:active {
+    background-color: var(--color-outline-variant);
 }

@@ -6,3 +6,15 @@
 .stack > * + * {
     margin-top: var(--space-2);
 }
+
+.stack--sm > * + * {
+    margin-top: var(--space-1);
+}
+
+.stack--md > * + * {
+    margin-top: var(--space-4);
+}
+
+.stack--lg > * + * {
+    margin-top: var(--space-6);
+}

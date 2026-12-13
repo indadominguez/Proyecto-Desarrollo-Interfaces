@@ -13,12 +13,17 @@
     border: 0.0625rem solid transparent;
     border-radius: var(--radius-md);
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn:focus-visible {
     outline: 0.125rem solid var(--color-primary);
     outline-offset: 0.125rem;
+}
+
+.btn:active {
+    transform: scale(0.97);
+    box-shadow: inset 0 0.125rem 0.25rem color-mix(in srgb, black 30%, transparent);
 }
 
 .btn:disabled {
@@ -33,7 +38,13 @@
 }
 
 .btn--primary:hover:not(:disabled) {
-    background-color: var(--color-primary-container);
+    background-color: color-mix(in srgb, var(--color-primary) 85%, black);
+    border-color: color-mix(in srgb, var(--color-primary) 85%, black);
+}
+
+.btn--primary:active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--color-primary) 75%, black);
+    border-color: color-mix(in srgb, var(--color-primary) 75%, black);
 }
 
 .btn--secondary {
@@ -44,14 +55,25 @@
 
 .btn--secondary:hover:not(:disabled) {
     background-color: var(--color-outline-variant);
+    border-color: var(--color-outline);
+}
+
+.btn--secondary:active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--color-outline-variant) 85%, black);
 }
 
 .btn--error {
     background-color: var(--color-error);
-    color: var(--color-on-error, #ffffff);
+    color: var(--color-on-error);
     border-color: var(--color-error);
 }
 
 .btn--error:hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--color-error) 80%, black);
+    background-color: color-mix(in srgb, var(--color-error) 85%, black);
+    border-color: color-mix(in srgb, var(--color-error) 85%, black);
+}
+
+.btn--error:active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--color-error) 75%, black);
+    border-color: color-mix(in srgb, var(--color-error) 75%, black);
 }

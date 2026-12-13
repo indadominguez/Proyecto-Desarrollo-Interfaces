@@ -3,16 +3,18 @@
     border-radius: var(--radius-md);
     font-size: var(--body-size);
     border: 0.0625rem solid transparent;
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
 }
 
 .alert--error {
-    background-color: light-dark(#fdecea, #2d0a0a);
+    background-color: var(--color-error-bg);
     color: var(--color-error);
     border-color: var(--color-error);
 }
 
 .alert--success {
-    background-color: light-dark(#e8f5e9, #1b2a1b);
+    background-color: var(--color-success-bg);
     color: var(--color-success);
     border-color: var(--color-success);
 }

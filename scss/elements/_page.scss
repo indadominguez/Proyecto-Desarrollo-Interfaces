@@ -20,27 +20,34 @@ body {
 }
 
 .barra-lateral__marca {
-    font-size: var(--heading-sm-size);
-    font-weight: var(--heading-sm-weight);
+    font-size: var(--heading-md-size);
+    font-weight: var(--heading-md-weight);
     color: var(--color-primary);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-8);
+    letter-spacing: -0.02em;
+}
+
+.barra-lateral__navegacion {
+    margin: 0;
 }
 
 .barra-lateral__menu {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-1);
     padding: 0;
     margin: 0;
 }
 
 .barra-lateral__enlace {
     display: block;
-    padding: var(--space-2) var(--space-3, calc(var(--space-4) / 2));
+    padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-md);
     color: var(--color-on-surface);
     font-size: var(--body-size);
+    font-weight: var(--body-weight);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .barra-lateral__enlace:hover {
@@ -53,24 +60,32 @@ body {
     outline-offset: 0.125rem;
 }
 
+.barra-lateral__enlace:active {
+    background-color: var(--color-outline-variant);
+    color: var(--color-on-surface);
+}
+
 .barra-lateral__enlace--activo {
-    background-color: var(--color-primary-container);
-    color: var(--color-on-primary);
+    color: var(--color-primary);
     font-weight: var(--heading-md-weight);
+    border-left: 0.3rem solid var(--color-primary);
+    padding-left: calc(var(--space-3) - 0.3rem);
 }
 
-/* Contenido principal */
-.contenido-principal {
-    padding: var(--space-4);
+.barra-lateral__enlace--activo:hover {
+    background-color: var(--color-outline-variant);
+    color: var(--color-primary);
 }
 
+/* Cabecera de página (título y subtítulo de cada pantalla) */
 .cabecera-pagina {
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-8);
 }
 
 .cabecera-pagina__titulo {
     font-size: var(--heading-lg-size);
     font-weight: var(--heading-lg-weight);
+    color: var(--color-on-surface);
     margin-bottom: var(--space-2);
 }
 
@@ -122,7 +137,7 @@ body {
 
     .contenido-principal {
         grid-column: 2;
-        padding: var(--space-6);
+        padding: var(--space-8);
     }
 
     .pie-lateral {

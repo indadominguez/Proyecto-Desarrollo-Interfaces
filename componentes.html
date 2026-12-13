@@ -12,7 +12,6 @@
         <h1 class="vitrina__titulo">Componentes · EatBens</h1>
         <p class="vitrina__subtitulo">Catálogo de componentes con variantes y estados en modo claro y oscuro.</p>
         <div class="vitrina__acciones">
-            <button class="btn btn--secondary" id="btnModo">Modo oscuro</button>
         </div>
     </header>
 
@@ -102,13 +101,5 @@
 
     </main>
 
-    <script>
-        const btn = document.getElementById('btnModo');
-        btn.addEventListener('click', () => {
-            const actual = document.documentElement.style.colorScheme;
-            document.documentElement.style.colorScheme = actual === 'dark' ? 'light' : 'dark';
-            btn.textContent = document.documentElement.style.colorScheme === 'dark' ? 'Modo claro' : 'Modo oscuro';
-        });
-    </script>
 </body>
 </html>
