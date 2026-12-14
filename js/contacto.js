@@ -90,6 +90,10 @@ function iniciarContacto() {
         campo.addEventListener("blur", () => {
             tocados.add(campo);
             validarYMostrar(campo);
+
+            if (campo.value.trim()) {
+                guardarCookieContacto();
+            }
         });
 
         campo.addEventListener("input", () => {
