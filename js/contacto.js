@@ -92,7 +92,11 @@ function iniciarContacto() {
             validarYMostrar(campo);
 
             if (campo.value.trim()) {
-                guardarCookieContacto();
+                const errorSpan = document.getElementById(`error-${campo.id}`);
+                const valido = !errorSpan || errorSpan.textContent.trim() === "";
+                if (valido) {
+                    guardarCookieContacto();
+                }
             }
         });
 
@@ -104,14 +108,6 @@ function iniciarContacto() {
             if (!tocados.has(campo)) return;
             validarYMostrar(campo);
         });
-    });
-
-    controles.telefono.addEventListener("blur", () => {
-        const telefono = controles.telefono.value.trim();
-        const errorTelefono = document.getElementById("error-contacto-telefono");
-        if (telefono && (!errorTelefono || errorTelefono.textContent === "")) {
-            guardarCookieContacto();
-        }
     });
 
     controles.motivo.addEventListener("change", () => {
