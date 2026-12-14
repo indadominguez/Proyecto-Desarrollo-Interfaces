@@ -1,7 +1,8 @@
 // js/contacto.js
-// Formulario de contacto y vista «Mensajes enviados`.
+// Formulario de contacto y vista «Mensajes enviados».
 // Ahora lee y guarda los mensajes a través de la API (almacen.js).
 // La cookie del formulario de contacto se queda como estaba.
+// Expone iniciarContacto() / detenerContacto() para el ciclo de vida del Router.
 
 import {
     obtenerTodos,
@@ -20,6 +21,9 @@ import { crearElementoMensaje } from "./ui.js";
 const COLECCION = "mensajes";
 const COOKIE_CONTACTO = "eatbens_ultimo_contacto";
 const DIAS_COOKIE = 365;
+
+// AbortController para limpiar todos los listeners de esta vista al salir
+let controlador = null;
 
 async function leerMensajes() {
     try {
@@ -62,6 +66,10 @@ function iniciarContacto() {
 
     if (!formulario) return;
 
+    // Crear un AbortController propio de esta instancia de la vista
+    controlador = new AbortController();
+    const signal = controlador.signal;
+
     controles.nombre = document.querySelector("#contacto-nombre");
     controles.correo = document.querySelector("#contacto-correo");
     controles.telefono = document.querySelector("#contacto-telefono");
@@ -84,7 +92,7 @@ function iniciarContacto() {
         controles.mensaje
     ];
 
-    formulario.addEventListener("submit", manejarEnvio);
+    formulario.addEventListener("submit", manejarEnvio, { signal });
 
     campos.forEach((campo) => {
         campo.addEventListener("blur", () => {
@@ -98,7 +106,7 @@ function iniciarContacto() {
                     guardarCookieContacto();
                 }
             }
-        });
+        }, { signal });
 
         campo.addEventListener("input", () => {
             if (campo === controles.mensaje) {
@@ -107,22 +115,53 @@ function iniciarContacto() {
 
             if (!tocados.has(campo)) return;
             validarYMostrar(campo);
-        });
+        }, { signal });
     });
 
     controles.motivo.addEventListener("change", () => {
         tocados.add(controles.motivo);
         validarYMostrar(controles.motivo);
-    });
+    }, { signal });
 
-    controles.preferencia.addEventListener("change", manejarPreferencia);
-    listado.addEventListener("click", manejarAccionMensaje);
+    controles.preferencia.addEventListener("change", manejarPreferencia, { signal });
+    listado.addEventListener("click", manejarAccionMensaje, { signal });
 
     rellenarDesdeCookie();
     sincronizarPreferencia();
     actualizarContador();
     limpiarErrores();
     pintarMensajes();
+}
+
+function detenerContacto() {
+    // Abortar todos los listeners de esta vista
+    if (controlador) {
+        controlador.abort();
+        controlador = null;
+    }
+
+    // Limpiar mensajes de error/alertas residuales del formulario
+    if (estadoFormulario) {
+        estadoFormulario.textContent = "";
+        estadoFormulario.hidden = true;
+    }
+    if (estadoMensajes) {
+        estadoMensajes.textContent = "";
+        estadoMensajes.hidden = true;
+    }
+
+    // Restablecer aria-invalid y aria-describedby de todos los campos
+    campos.forEach((campo) => {
+        campo.setAttribute("aria-invalid", "false");
+        campo.removeAttribute("aria-describedby");
+        const errorSpan = document.getElementById(`error-${campo.id}`);
+        if (errorSpan) {
+            errorSpan.textContent = "";
+        }
+    });
+
+    // Limpiar el conjunto de campos tocados para la próxima entrada
+    tocados.clear();
 }
 
 async function manejarEnvio(evento) {
@@ -407,5 +446,4 @@ function reiniciarFormulario() {
     estadoFormulario.textContent = "";
 }
 
-export { iniciarContacto };
-
+export { iniciarContacto, detenerContacto };

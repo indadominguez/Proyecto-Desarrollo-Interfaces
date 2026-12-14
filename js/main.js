@@ -1,8 +1,11 @@
 // js/main.js
 // Punto de entrada de la SPA. Instancia el enrutador (clase Router),
-// registra la vista de inicio y pone en marcha la navegación por hash.
+// registra las vistas con su ciclo de vida { iniciar, detener } y pone
+// en marcha la navegación por hash.
 
 import { Router } from "./router.js";
+import { iniciarContacto, detenerContacto } from "./contacto.js";
+import { iniciarIngredientes, detenerIngredientes } from "./ingredientes.js";
 import { actualizarCabecera } from "./login.js";
 
 async function cargarAyuda() {
@@ -27,6 +30,20 @@ const router = new Router({
 router.register("/inicio", async () => {
     await cargarAyuda();
     actualizarCabecera();
+});
+
+router.register("/contacto", async () => {
+    actualizarCabecera();
+}, {
+    iniciar: iniciarContacto,
+    detener: detenerContacto,
+});
+
+router.register("/ingredientes", async () => {
+    actualizarCabecera();
+}, {
+    iniciar: iniciarIngredientes,
+    detener: detenerIngredientes,
 });
 
 document.addEventListener("DOMContentLoaded", async () => {

@@ -116,13 +116,62 @@
             </aside>
         </section>
 
-        <!-- Vista: Ingredientes (esqueleto, se completa en Fase 2/3) -->
+        <!-- Vista: Ingredientes -->
         <section data-view="ingredientes" id="vista-ingredientes" hidden>
             <header class="cabecera-pagina">
                 <h1 class="cabecera-pagina__titulo">Ingredientes</h1>
                 <p class="cabecera-pagina__subtitulo">Consulta el stock de tu despensa y la información nutricional de cada alimento.</p>
             </header>
-            <p>Vista de ingredientes en migración. Se completa en la siguiente fase.</p>
+
+            <section class="listado">
+                <header class="listado__cabecera">
+                    <h2 class="listado__titulo">Tu despensa</h2>
+                    <p class="listado__resumen" id="resumen-despensa"></p>
+                    <p class="listado__ayuda">Pulsa un ingrediente para ver su ficha completa.</p>
+
+                    <fieldset class="listado__controles">
+                        <legend class="listado__etiqueta">Filtrar y ordenar</legend>
+                        <p class="listado__campo">
+                            <label class="listado__etiqueta" for="busqueda-ingredientes">Buscar</label>
+                            <input
+                                class="listado__control"
+                                type="search"
+                                id="busqueda-ingredientes"
+                                name="busqueda"
+                                placeholder="Buscar ingrediente por nombre…"
+                            >
+                        </p>
+                        <p class="listado__campo">
+                            <label class="listado__etiqueta" for="filtro-categoria">Categoría</label>
+                            <select class="listado__control" id="filtro-categoria" name="categoria">
+                                <option value="">Todas las categorías</option>
+                            </select>
+                        </p>
+                        <p class="listado__campo">
+                            <label class="listado__etiqueta" for="orden-ingredientes">Ordenar por</label>
+                            <select class="listado__control" id="orden-ingredientes" name="orden">
+                                <option value="nombre:asc">Nombre (A a Z)</option>
+                                <option value="nombre:desc">Nombre (Z a A)</option>
+                                <option value="kcal:asc">Calorías (menor a mayor)</option>
+                                <option value="kcal:desc">Calorías (mayor a menor)</option>
+                            </select>
+                        </p>
+                    </fieldset>
+                </header>
+
+                <p id="cargando-ingredientes" class="listado__cargando" hidden>Cargando ingredientes…</p>
+                <p id="error-ingredientes" class="listado__error" hidden></p>
+
+                <ul class="listado__rejilla" id="listado-ingredientes"></ul>
+            </section>
+
+            <section class="panel-detalle" id="detalle-ingrediente">
+                <header class="panel-detalle__cabecera">
+                    <p class="panel-detalle__antetitulo">Detalle</p>
+                    <h2 class="panel-detalle__titulo">Ficha del ingrediente</h2>
+                </header>
+                <p class="panel-detalle__ayuda">Selecciona un ingrediente del listado para consultar sus macronutrientes y las recetas que lo utilizan.</p>
+            </section>
         </section>
 
         <!-- Vista: Recetas (esqueleto, se completa en Fase 2/3) -->
@@ -152,13 +201,137 @@
             <p>Vista de inicio de sesión en migración. Se completa en la siguiente fase.</p>
         </section>
 
-        <!-- Vista: Contacto (esqueleto, se completa en Fase 2/3) -->
+        <!-- Vista: Contacto -->
         <section data-view="contacto" id="vista-contacto" hidden>
             <header class="cabecera-pagina">
                 <h1 class="cabecera-pagina__titulo">Contacto</h1>
                 <p class="cabecera-pagina__subtitulo">Cuéntanos qué necesitas para planificar tus menús, ajustar el presupuesto por ración o gestionar tu despensa.</p>
             </header>
-            <p>Vista de contacto en migración. Se completa en la siguiente fase.</p>
+
+            <section class="formulario-contacto" aria-labelledby="titulo-contacto">
+                <header class="formulario-contacto__cabecera">
+                    <h2 class="formulario-contacto__titulo" id="titulo-contacto">Escríbenos</h2>
+                    <p class="formulario-contacto__ayuda">Responderemos al correo o al teléfono que nos indiques.</p>
+                </header>
+
+                <form class="formulario-contacto__formulario" id="formulario-contacto" action="#" method="post" novalidate>
+                    <fieldset class="formulario-contacto__grupo">
+                        <legend class="formulario-contacto__leyenda">Datos de contacto</legend>
+
+                        <p class="formulario-contacto__campo">
+                            <label class="formulario-contacto__etiqueta" for="contacto-nombre">Nombre</label>
+                            <input
+                                class="formulario-contacto__control"
+                                type="text"
+                                id="contacto-nombre"
+                                name="nombre"
+                                autocomplete="name"
+                                minlength="2"
+                                maxlength="60"
+                                required
+                            >
+                            <span class="formulario-contacto__error" id="error-contacto-nombre"></span>
+                        </p>
+
+                        <p class="formulario-contacto__campo">
+                            <label class="formulario-contacto__etiqueta" for="contacto-correo">Correo electrónico</label>
+                            <input
+                                class="formulario-contacto__control"
+                                type="email"
+                                id="contacto-correo"
+                                name="correo"
+                                autocomplete="email"
+                                maxlength="120"
+                                required
+                            >
+                            <span class="formulario-contacto__error" id="error-contacto-correo"></span>
+                        </p>
+
+                        <p class="formulario-contacto__campo">
+                            <label class="formulario-contacto__etiqueta" for="contacto-telefono">Teléfono (opcional)</label>
+                            <input
+                                class="formulario-contacto__control"
+                                type="tel"
+                                id="contacto-telefono"
+                                name="telefono"
+                                autocomplete="tel"
+                                inputmode="tel"
+                                maxlength="20"
+                            >
+                            <span class="formulario-contacto__ayuda-campo" id="ayuda-contacto-telefono">Opcional, salvo que marques «Prefiero que me llaméis».</span>
+                            <span class="formulario-contacto__error" id="error-contacto-telefono"></span>
+                        </p>
+
+                        <p class="formulario-contacto__campo formulario-contacto__campo--casilla">
+                            <input
+                                class="formulario-contacto__casilla"
+                                type="checkbox"
+                                id="contacto-preferencia-llamada"
+                                name="preferenciaLlamada"
+                            >
+                            <label class="formulario-contacto__etiqueta" for="contacto-preferencia-llamada">Prefiero que me llaméis</label>
+                        </p>
+                    </fieldset>
+
+                    <fieldset class="formulario-contacto__grupo">
+                        <legend class="formulario-contacto__leyenda">Motivo y mensaje</legend>
+
+                        <p class="formulario-contacto__campo">
+                            <label class="formulario-contacto__etiqueta" for="contacto-motivo">Motivo de contacto</label>
+                            <select
+                                class="formulario-contacto__control"
+                                id="contacto-motivo"
+                                name="motivo"
+                                required
+                            >
+                                <option value="" disabled selected>Selecciona un motivo</option>
+                                <option value="planificacion">Planificar mi menú semanal</option>
+                                <option value="presupuesto">Ajustar el presupuesto por ración</option>
+                                <option value="despensa">Gestionar los ingredientes de mi despensa</option>
+                                <option value="receta">Proponer una receta o un ingrediente</option>
+                                <option value="cuenta">Incidencia con mi cuenta</option>
+                                <option value="sugerencia">Sugerencia sobre la aplicación</option>
+                                <option value="otros">Otro motivo</option>
+                            </select>
+                            <span class="formulario-contacto__error" id="error-contacto-motivo"></span>
+                        </p>
+
+                        <p class="formulario-contacto__campo">
+                            <label class="formulario-contacto__etiqueta" for="contacto-mensaje">Mensaje</label>
+                            <textarea
+                                class="formulario-contacto__control formulario-contacto__control--mensaje"
+                                id="contacto-mensaje"
+                                name="mensaje"
+                                rows="6"
+                                minlength="20"
+                                maxlength="600"
+                                required
+                            ></textarea>
+                            <span class="formulario-contacto__contador" id="contador-contacto-mensaje">0 / 600 caracteres · mínimo 20</span>
+                            <span class="formulario-contacto__error" id="error-contacto-mensaje"></span>
+                        </p>
+                    </fieldset>
+
+                    <p class="formulario-contacto__acciones">
+                        <button class="formulario-contacto__boton" type="submit">Enviar mensaje</button>
+                    </p>
+
+                    <p class="formulario-contacto__estado" id="estado-contacto" role="status"></p>
+                </form>
+
+                <p class="formulario-contacto__nota">Recordaremos tu nombre y tu correo en una cookie para completar el formulario la próxima vez.</p>
+            </section>
+
+            <section class="mensajes" aria-labelledby="titulo-mensajes">
+                <header class="mensajes__cabecera">
+                    <h2 class="mensajes__titulo" id="titulo-mensajes">Mensajes enviados</h2>
+                    <p class="mensajes__ayuda">Consulta las consultas que has enviado desde este navegador y elimina las que ya no necesites.</p>
+                </header>
+
+                <p class="mensajes__vacio" id="mensajes-vacio">Todavía no has enviado ningún mensaje.</p>
+                <ul class="mensajes__lista" id="listado-mensajes"></ul>
+                <p class="mensajes__estado" id="estado-mensajes" role="status"></p>
+            </section>
         </section>
 
     </main>

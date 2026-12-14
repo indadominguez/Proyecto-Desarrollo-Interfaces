@@ -4,7 +4,10 @@
 //
 // Características POO:
 // - class Router con constructor que inicializa el estado interno.
-// - Mapa de rutas (path -> handler) y conjunto de rutas protegidas.
+// - Mapa de rutas (path -> { handler, iniciar, detener }) y conjunto de rutas protegidas.
+// - Gestión interna del ciclo de vida de vistas: al cambiar de ruta ejecuta
+//   `detener` de la vista anterior (si existe) antes de mostrar la nueva y lanza
+//   su `iniciar` (si existe).
 // - Métodos de instancia: register, registerProtected, resolve, navigateTo,
 //   checkAuth, render, handleRoute e init.
 // - Gestión de eventos window.load y window.hashchange para renderizar la vista
@@ -12,8 +15,8 @@
 //
 // Uso:
 //   const router = new Router({ defaultRoute: "/inicio" });
-//   router.register("/inicio", handlerInicio);
-//   router.registerProtected("/privada", handlerPrivada);
+//   router.register("/inicio", handlerInicio, { iniciar, detener });
+//   router.registerProtected("/privada", handlerPrivada, { iniciar, detener });
 //   router.init();
 
 class Router {
@@ -24,19 +27,21 @@ class Router {
         viewSelector = "[data-view]",
     } = {}) {
         // Estado interno en memoria
-        this.routes = new Map(); // path -> handler (función async)
+        this.routes = new Map(); // path -> { handler, iniciar, detener }
         this.protectedRoutes = new Set(protectedRoutes); // paths que exigen sesión
         this.defaultRoute = defaultRoute;
         this.viewSelector = viewSelector;
         this.currentPath = null;
+        this.vistaActiva = null; // { handler, iniciar, detener } de la ruta mostrada
 
         // Registrar rutas pasadas en el constructor
-        for (const { path, handler, protected: isProtected = false } of routes) {
-            if (isProtected) {
-                this.registerProtected(path, handler);
-            } else {
-                this.register(path, handler);
-            }
+        for (const {
+            path,
+            handler,
+            cicloDeVida = {},
+            protected: isProtected = false,
+        } of routes) {
+            this.register(path, handler, cicloDeVida, isProtected);
         }
     }
 
@@ -44,15 +49,20 @@ class Router {
     // Registro de rutas
     // ------------------------------------------------------------------
 
-    register(path, handler) {
+    register(path, handler, cicloDeVida = {}, isProtected = false) {
         const normalized = this._normalize(path);
-        this.routes.set(normalized, handler);
+        this.routes.set(normalized, {
+            handler,
+            iniciar: cicloDeVida.iniciar || null,
+            detener: cicloDeVida.detener || null,
+        });
+        if (isProtected) {
+            this.protectedRoutes.add(normalized);
+        }
     }
 
-    registerProtected(path, handler) {
-        const normalized = this._normalize(path);
-        this.routes.set(normalized, handler);
-        this.protectedRoutes.add(normalized);
+    registerProtected(path, handler, cicloDeVida = {}) {
+        this.register(path, handler, cicloDeVida, true);
     }
 
     // ------------------------------------------------------------------
@@ -99,7 +109,7 @@ class Router {
     }
 
     // ------------------------------------------------------------------
-    // Renderizado de vistas
+    // Renderizado de vistas con ciclo de vida
     // ------------------------------------------------------------------
 
     async render(path) {
@@ -115,6 +125,11 @@ class Router {
             seccion.hidden = true;
         });
 
+        // Ejecutar `detener` de la vista anterior (limpieza de listeners y estado visual)
+        if (this.vistaActiva && typeof this.vistaActiva.detener === "function") {
+            await this.vistaActiva.detener();
+        }
+
         // Mostrar la sección que coincida con la ruta (sin la barra inicial)
         const nombreVista = normalized.slice(1);
         const target = document.querySelector(
@@ -126,11 +141,18 @@ class Router {
             console.warn(`No se encontró la vista con data-view="${nombreVista}"`);
         }
 
-        // Ejecutar el handler registrado para esta ruta, si existe
-        const handler = this.routes.get(normalized);
-        if (handler) {
-            await handler();
+        // Ejecutar `iniciar` de la nueva vista y su handler de datos, si existen
+        const ruta = this.routes.get(normalized);
+        if (ruta) {
+            if (typeof ruta.iniciar === "function") {
+                await ruta.iniciar();
+            }
+            if (typeof ruta.handler === "function") {
+                await ruta.handler();
+            }
         }
+
+        this.vistaActiva = ruta;
     }
 
     async handleRoute() {
