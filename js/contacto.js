@@ -296,7 +296,9 @@ function guardarCookieContacto() {
         datos.correo = controles.correo.value.trim();
     }
     if (controles.telefono && controles.telefono.value.trim()) {
-        datos.telefono = controles.telefono.value.trim();
+        if (!validarTelefono(controles.telefono.value)) {
+            datos.telefono = controles.telefono.value.trim();
+        }
     }
 
     const valor = encodeURIComponent(JSON.stringify(datos));
