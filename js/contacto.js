@@ -189,7 +189,7 @@ function validarCampo(campo) {
             return "El teléfono es obligatorio porque has pedido que te llamemos.";
         }
 
-        return validarTelefono(campo.value);
+        return validarTelefono(campo.value.trim());
     }
 
     const etiqueta = obtenerEtiqueta(campo);

@@ -5,6 +5,7 @@
 import { obtenerTodos } from "./almacen.js";
 import {
     validarRequerido,
+    validarLongitud,
     validarUsuario,
     validarEmail
 } from "./validacion.js";
@@ -120,13 +121,22 @@ function validarCampo(campo) {
         if (errorRequerido) return errorRequerido;
     }
 
-    if (!campo.value) return null;
+    const valor = campo.value.trim();
+    if (!valor) return null;
+
+    const errorLongitud = validarLongitud(
+        valor,
+        campo.minLength,
+        campo.maxLength,
+        etiqueta
+    );
+    if (errorLongitud) return errorLongitud;
 
     switch (campo.id) {
     case "login-usuario":
-        return validarUsuario(campo.value.trim());
+        return validarUsuario(valor);
     case "login-correo":
-        return validarEmail(campo.value.trim());
+        return validarEmail(valor);
     default:
         return null;
     }

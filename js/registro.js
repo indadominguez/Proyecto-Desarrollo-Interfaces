@@ -199,10 +199,14 @@ function validarCampo(campo) {
         if (errorRequerido) return errorRequerido;
     }
 
-    if (!campo.value) return null;
+    const esContrasena =
+        campo.id === "registro-contrasena" ||
+        campo.id === "registro-contrasena-repetida";
+    const valor = esContrasena ? campo.value : campo.value.trim();
+    if (!valor) return null;
 
     const errorLongitud = validarLongitud(
-        campo.value,
+        valor,
         campo.minLength,
         campo.maxLength,
         etiqueta
@@ -211,15 +215,15 @@ function validarCampo(campo) {
 
     switch (campo.id) {
     case "registro-usuario":
-        return validarUsuario(campo.value);
+        return validarUsuario(valor);
     case "registro-correo":
-        return validarEmail(campo.value);
+        return validarEmail(valor);
     case "registro-contrasena":
         return validarContrasena(campo.value);
     case "registro-contrasena-repetida":
         return validarRepeticion(campo.value, controles.contrasena.value);
     case "registro-nacimiento":
-        return validarFechaNacimiento(campo.value, campo.min, campo.max);
+        return validarFechaNacimiento(valor, campo.min, campo.max);
     default:
         return null;
     }
