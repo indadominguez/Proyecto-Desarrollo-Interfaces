@@ -47,7 +47,7 @@ Todo el proceso de maquetación e iteración de wireframes (*Low-Fi*) ha sido lo
 ## Enlaces del Proyecto
 
 * **Tablero de Investigación (FigJam):** [Ver en FigJam](https://www.figma.com/board/sDyY05oMEjxOaOQs8OXr30/Trabajo-de-Interfaces?node-id=0-1&t=oj3m08eEaNCB9LgS-1)
-* **Prototipo y Wireframes (Figma Design):** [Ver en Figma](https://www.figma.com/design/5AcSSM3jKv4TUPwEoboM2F/Plantilla-para-iniciar-proyectos--Community-?node-id=4-6&t=rndmoyf0faVmyDpo-1))
+* **Prototipo y Wireframes (Figma Design):** [Ver en Figma](https://www.figma.com/design/5AcSSM3jKv4TUPwEoboM2F/Plantilla-para-iniciar-proyectos--Community-?node-id=4-6&t=rndmoyf0faVmyDpo-1)
 * [**BRIEF.md**](https://github.com/indadominguez/Proyecto-Desarrollo-Interfaces/blob/main/docs/BRIEF.md)
 * [**CHANGELOG.md**](https://github.com/indadominguez/Proyecto-Desarrollo-Interfaces/blob/main/docs/CHANGELOG.md)
 * [**ORBITA2.md**](https://github.com/indadominguez/Proyecto-Desarrollo-Interfaces/blob/main/docs/ORBITA2.md)
