@@ -23,6 +23,39 @@ Aplicación web orientada a planificar menús semanales, controlar el stock de i
 12. **Fichero de texto con `response.text()`:** Carga de `ayuda.txt` con `fetch` y muestra en la página de inicio.
 13. **Inicio de sesión simulado:** Formulario de acceso con usuario y correo (sin contraseña), validado con `validacion.js`, comprobación contra la API, sesión en `sessionStorage`, nombre en cabecera y botón cerrar sesión.
 14. **Control de acceso por sesión:** Solo se puede crear, editar o borrar usuarios si se ha iniciado sesión.
+15. **Conversión a SPA (Hito 4):** Aplicación convertida a una sola página (`index.html`) con enrutador propio basado en Hash Router (`#/ruta`), navegación fluida sin recargar, persistencia de vista al recargar o pegar la URL, y protección de rutas con redirección al login si no hay sesión activa.
+
+---
+
+## Hito 4 — Conversión a SPA (Single Page Application)
+
+La aplicación ha sido convertida de una estructura multipágina (6 archivos `.html` independientes) a una **SPA completa con un único `index.html`** que actúa como shell compartido.
+
+### ¿Qué cambia ahora?
+
+- **Único punto de entrada:** Todas las vistas viven dentro de secciones `[data-view]` del mismo `index.html`. El `<header>` (barra lateral con menú) y el `<footer>` se comparten entre todas las vistas.
+- **Enrutador propio (`class Router`):** Implementado en `js/router.js` como una clase POO con estado interno en memoria (`Map` de rutas y `Set` de rutas protegidas). Gestiona los eventos `load` y `hashchange` del navegador, intercepta clics en enlaces `#/ruta` sin recargar la página, y mantiene la vista actual al recargar o pegar la URL (gracias al Hash Router, sin necesidad de configurar reescritura en el servidor).
+- **Navegación fluida:** Cambiar de vista no recarga la página; solo se oculta la sección anterior y se muestra la nueva, ejecutando su ciclo de vida `{ iniciar, detener }` con `AbortController` para evitar duplicación de listeners.
+- **Persistencia de vista al recargar:** Al recargar la página o pegar una URL tipo `#/recetas`, el router lee `location.hash` y renderiza la vista correspondiente sin errores 404.
+- **Protección de rutas con sesión:** Algunas rutas pueden marcarse como protegidas con `router.registerProtected`. Si un usuario sin sesión intenta entrar (por menú o pegando la URL), el router guarda la ruta destino en `sessionStorage.rutaDestino` y redirige automáticamente a `#/inicio-sesion`. Tras iniciar sesión exitoso, se vuelve a la ruta protegida de la que se venía o a `#/inicio` por defecto. Al cerrar sesión desde una vista protegida, se redirige al login; desde cualquier otra vista, se vuelve a `#/inicio`.
+
+### Mapa de rutas
+
+| Ruta | Vista | ¿Requiere sesión? |
+|------|-------|-------------------|
+| `#/inicio` | Inicio (bienvenida, ayuda, presupuesto, receta destacada) | No |
+| `#/contacto` | Contacto (formulario, mensajes enviados, cookie) | No |
+| `#/ingredientes` | Ingredientes (listado, buscador, filtros, ordenación, detalle) | No |
+| `#/recetas` | Recetas (catálogo, ficha de detalle) | **Sí** (redirige a `#/inicio-sesion` si no hay sesión) |
+| `#/registro` | Registro (crear cuenta, lista de usuarios con edición/borrado) | No (accesible para nuevos usuarios; la gestión de otros usuarios se bloquea sin sesión) |
+| `#/inicio-sesion` | Inicio de sesión (acceso simulado, cierre de sesión) | No |
+
+### Cómo poner el proyecto en marcha
+
+1. Instalar dependencias: `npm install`.
+2. Levantar la API falsa: `npm run api` (json-server en `http://localhost:3000`).
+3. Abrir `index.html` con Live Server o cualquier servidor estático.
+4. Navegar por el menú lateral; las URLs usarán hashes (`#/inicio`, `#/recetas`, etc.).
 
 ---
 

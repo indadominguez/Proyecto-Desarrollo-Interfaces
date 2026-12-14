@@ -89,7 +89,7 @@ function crearDetalleReceta(receta, listaIngredientes) {
             const li = document.createElement("li");
             if (encontrado) {
                 const enlace = document.createElement("a");
-                enlace.href = `ingredientes.html#ingrediente-${encontrado.id}`;
+                enlace.href = `#/ingredientes#ingrediente-${encontrado.id}`;
                 enlace.textContent = encontrado.nombre;
                 li.append(enlace);
             } else {
