@@ -1,6 +1,7 @@
 // js/login.js
 // Inicio de sesión simulado: comprueba acceso contra la API sin contraseña.
 // Guarda el usuario en sessionStorage y actualiza la cabecera sin recargar.
+// Expone iniciarSesion() / detenerSesion() para el ciclo de vida del Router.
 
 import { obtenerTodos } from "./almacen.js";
 import {
@@ -11,6 +12,9 @@ import {
 } from "./validacion.js";
 
 const COLECCION = "usuarios";
+
+// AbortController para limpiar todos los listeners de esta vista al salir
+let controlador = null;
 
 const controles = {
     usuario: null,
@@ -28,27 +32,56 @@ function iniciarSesion() {
 
     if (!formulario) return;
 
+    // Crear un AbortController propio de esta instancia de la vista
+    controlador = new AbortController();
+    const signal = controlador.signal;
+
     controles.usuario = document.querySelector("#login-usuario");
     controles.correo = document.querySelector("#login-correo");
     estado = document.querySelector("#estado-acceso");
 
     campos = [controles.usuario, controles.correo].filter(Boolean);
 
-    formulario.addEventListener("submit", manejarEnvio);
+    formulario.addEventListener("submit", manejarEnvio, { signal });
 
     campos.forEach((campo) => {
         campo.addEventListener("blur", () => {
             tocados.add(campo);
             validarYMostrar(campo);
-        });
+        }, { signal });
 
         campo.addEventListener("input", () => {
             if (!tocados.has(campo)) return;
             validarYMostrar(campo);
-        });
+        }, { signal });
     });
 
     limpiarErrores();
+}
+
+function detenerSesion() {
+    // Abortar todos los listeners de esta vista
+    if (controlador) {
+        controlador.abort();
+        controlador = null;
+    }
+
+    // Limpiar errores y estado visual residual del formulario
+    if (estado) {
+        estado.textContent = "";
+        estado.hidden = true;
+    }
+
+    campos.forEach((campo) => {
+        campo.setAttribute("aria-invalid", "false");
+        campo.removeAttribute("aria-describedby");
+        const errorSpan = document.getElementById(`error-${campo.id}`);
+        if (errorSpan) {
+            errorSpan.textContent = "";
+        }
+    });
+
+    tocados.clear();
 }
 
 async function manejarEnvio(evento) {
@@ -89,7 +122,17 @@ async function manejarEnvio(evento) {
         actualizarCabecera();
         formulario.reset();
 
-        window.dispatchEvent(new CustomEvent("sesionIniciada", { detail: { usuario } }));
+        // Redirección tras login: a la ruta de destino guardada (si venía de una
+        // ruta protegida) o a #/inicio por defecto.
+        const rutaDestino = sessionStorage.getItem("rutaDestino");
+        if (rutaDestino) {
+            sessionStorage.removeItem("rutaDestino");
+            window.dispatchEvent(new CustomEvent("sesionIniciada", { detail: { usuario } }));
+            location.hash = rutaDestino;
+        } else {
+            window.dispatchEvent(new CustomEvent("sesionIniciada", { detail: { usuario } }));
+            location.hash = "/inicio";
+        }
     } catch (error) {
         console.error(error);
         mostrarErrorAcceso("No se pudo conectar con el servidor. Inténtalo de nuevo más tarde.");
@@ -221,8 +264,21 @@ function actualizarCabecera() {
 function cerrarSesion() {
     sessionStorage.removeItem("usuarioEatBens");
     sessionStorage.removeItem("usuarioEatBensId");
+    sessionStorage.removeItem("rutaDestino");
     actualizarCabecera();
     window.dispatchEvent(new CustomEvent("sesionCerrada"));
+
+    // Redirección inteligente tras logout:
+    // - Si la vista actual es protegida (#/recetas), ir al login.
+    // - En cualquier otro caso, ir a #/inicio.
+    const hashActual = location.hash.replace(/^#\/?/, "").split("#")[0];
+    const rutaActual = "/" + (hashActual || "inicio");
+
+    if (rutaActual === "/recetas") {
+        location.hash = "/inicio-sesion";
+    } else {
+        location.hash = "/inicio";
+    }
 }
 
-export { iniciarSesion, actualizarCabecera, cerrarSesion };
+export { iniciarSesion, detenerSesion, actualizarCabecera, cerrarSesion };

@@ -6,7 +6,9 @@
 import { Router } from "./router.js";
 import { iniciarContacto, detenerContacto } from "./contacto.js";
 import { iniciarIngredientes, detenerIngredientes } from "./ingredientes.js";
-import { actualizarCabecera } from "./login.js";
+import { iniciarRecetas, detenerRecetas } from "./recetas.js";
+import { iniciarRegistro, detenerRegistro } from "./registro.js";
+import { iniciarSesion, detenerSesion, actualizarCabecera } from "./login.js";
 
 async function cargarAyuda() {
     try {
@@ -44,6 +46,30 @@ router.register("/ingredientes", async () => {
 }, {
     iniciar: iniciarIngredientes,
     detener: detenerIngredientes,
+});
+
+// Ruta protegida: requiere sesión activa. Sin sesión, el Router redirige a #/inicio-sesion.
+router.registerProtected("/recetas", async () => {
+    actualizarCabecera();
+}, {
+    iniciar: iniciarRecetas,
+    detener: detenerRecetas,
+});
+
+// Ruta de registro: accesible sin sesión para crear cuenta nueva.
+// Dentro de la vista, la gestión/edición de otros usuarios se bloquea si no hay sesión.
+router.register("/registro", async () => {
+    actualizarCabecera();
+}, {
+    iniciar: iniciarRegistro,
+    detener: detenerRegistro,
+});
+
+router.register("/inicio-sesion", async () => {
+    actualizarCabecera();
+}, {
+    iniciar: iniciarSesion,
+    detener: detenerSesion,
 });
 
 document.addEventListener("DOMContentLoaded", async () => {

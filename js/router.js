@@ -76,6 +76,8 @@ class Router {
     checkAuth(path) {
         const normalized = this._normalize(path);
         if (this.protectedRoutes.has(normalized) && !this.isAuthenticated()) {
+            // Guardar la ruta protegida que se intentó visitar para redirigir tras el login
+            sessionStorage.setItem("rutaDestino", normalized);
             this.navigateTo("/inicio-sesion");
             return false;
         }
@@ -95,7 +97,9 @@ class Router {
     }
 
     resolve() {
-        let path = location.hash.replace(/^#\/?/, "");
+        // Soporta dobles hash tipo "#/ingredientes#ingrediente-1": solo se usa
+        // la primera parte como ruta de vista; el fragmento secundario se ignora.
+        let path = location.hash.replace(/^#\/?/, "").split("#")[0];
         if (!path) {
             path = this.defaultRoute.replace(/^\//, "");
         }

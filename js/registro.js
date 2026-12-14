@@ -1,6 +1,7 @@
 // js/registro.js
 // Formulario de registro de usuarios y vista «Usuarios registrados».
 // Ahora lee y guarda los usuarios a través de la API (almacen.js).
+// Expone iniciarRegistro() / detenerRegistro() para el ciclo de vida del Router.
 
 import {
     obtenerTodos,
@@ -22,6 +23,9 @@ import {
 import { crearElementoUsuario } from "./ui.js";
 
 const COLECCION = "usuarios";
+
+// AbortController para limpiar todos los listeners de esta vista al salir
+let controlador = null;
 
 const controles = {
     usuario: null,
@@ -66,6 +70,10 @@ function iniciarRegistro() {
 
     if (!formulario) return;
 
+    // Crear un AbortController propio de esta instancia de la vista
+    controlador = new AbortController();
+    const signal = controlador.signal;
+
     listado = document.querySelector("#listado-usuarios");
     vacio = document.querySelector("#usuarios-vacio");
     idOculto = document.querySelector("#registro-id");
@@ -84,19 +92,19 @@ function iniciarRegistro() {
 
     campos = Object.values(controles).filter(Boolean);
 
-    formulario.addEventListener("submit", manejarEnvio);
-    cancelar.addEventListener("click", reiniciarFormulario);
+    formulario.addEventListener("submit", manejarEnvio, { signal });
+    cancelar.addEventListener("click", reiniciarFormulario, { signal });
 
     campos.forEach((campo) => {
         campo.addEventListener("blur", () => {
             tocados.add(campo);
             validarYMostrar(campo);
-        });
+        }, { signal });
 
         campo.addEventListener("input", () => {
             if (!tocados.has(campo)) return;
             validarYMostrar(campo);
-        });
+        }, { signal });
     });
 
     controles.contrasena.addEventListener("input", () => {
@@ -104,9 +112,9 @@ function iniciarRegistro() {
         if (!tocados.has(controles.repeticion)) return;
 
         validarYMostrar(controles.repeticion);
-    });
+    }, { signal });
 
-    listado.addEventListener("click", manejarAccionUsuario);
+    listado.addEventListener("click", manejarAccionUsuario, { signal });
 
     limpiarErrores();
     pintarUsuarios();
@@ -116,6 +124,50 @@ function iniciarRegistro() {
     if (!tieneSesion) {
         botonEnviar.disabled = true;
         estado.textContent = "Debes iniciar sesión para crear o editar usuarios.";
+    }
+}
+
+function detenerRegistro() {
+    // Abortar todos los listeners de esta vista
+    if (controlador) {
+        controlador.abort();
+        controlador = null;
+    }
+
+    // Limpiar errores y estado visual residual del formulario
+    if (estado) {
+        estado.textContent = "";
+    }
+
+    campos.forEach((campo) => {
+        campo.setAttribute("aria-invalid", "false");
+        campo.removeAttribute("aria-describedby");
+        const errorSpan = document.getElementById(`error-${campo.id}`);
+        if (errorSpan) {
+            errorSpan.textContent = "";
+        }
+    });
+
+    // Limpiar el conjunto de campos tocados para la próxima entrada
+    tocados.clear();
+
+    // Si había un usuario en edición, restablecer el formulario
+    if (idOculto) {
+        idOculto.value = "";
+    }
+    if (seguridad) {
+        seguridad.hidden = false;
+    }
+    if (modo) {
+        modo.hidden = true;
+        modo.textContent = "";
+    }
+    if (cancelar) {
+        cancelar.hidden = true;
+    }
+    if (botonEnviar) {
+        botonEnviar.textContent = "Crear cuenta";
+        botonEnviar.disabled = false;
     }
 }
 
@@ -372,4 +424,4 @@ function reiniciarFormulario() {
     estado.textContent = "";
 }
 
-export { iniciarRegistro };
+export { iniciarRegistro, detenerRegistro };
