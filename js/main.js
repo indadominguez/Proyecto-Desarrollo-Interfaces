@@ -41,7 +41,8 @@ router.register("/contacto", async () => {
     detener: detenerContacto,
 });
 
-router.register("/ingredientes", async () => {
+// Ruta protegida: requiere sesión activa. Sin sesión, el Router redirige a #/inicio-sesion.
+router.registerProtected("/ingredientes", async () => {
     actualizarCabecera();
 }, {
     iniciar: iniciarIngredientes,

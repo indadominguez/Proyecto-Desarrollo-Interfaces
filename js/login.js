@@ -269,12 +269,12 @@ function cerrarSesion() {
     window.dispatchEvent(new CustomEvent("sesionCerrada"));
 
     // Redirección inteligente tras logout:
-    // - Si la vista actual es protegida (#/recetas), ir al login.
+    // - Si la vista actual es protegida (#/recetas o #/ingredientes), ir al login.
     // - En cualquier otro caso, ir a #/inicio.
     const hashActual = location.hash.replace(/^#\/?/, "").split("#")[0];
     const rutaActual = "/" + (hashActual || "inicio");
 
-    if (rutaActual === "/recetas") {
+    if (rutaActual === "/recetas" || rutaActual === "/ingredientes") {
         location.hash = "/inicio-sesion";
     } else {
         location.hash = "/inicio";

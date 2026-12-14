@@ -62,3 +62,17 @@ Al escribir `js/router.js` como una **clase (`class Router`)** se aplican las si
 7. **Uso de colecciones incorporadas (`Map` y `Set`):** Las rutas se almacenan en un `Map` para búsquedas O(1) por path, y las rutas protegidas en un `Set` para comprobaciones de membresía eficientes. Esto refleja una elección de estructuras de datos adecuada dentro del diseño orientado a objetos.
 
 **Ayuda de la IA:** Redactó la estructura de estos apartados y ayudó a redactar el análisis de características POO aplicadas a `class Router`.
+
+---
+
+### 2026-12-14 · Hito 4 — Fase 4b: Protección adicional de `#/ingredientes`
+
+**Decisión de la persona:** Proteger también la ruta `#/ingredientes` con `router.registerProtected`, igual que `#/recetas`, ya que tanto la despensa de ingredientes como el catálogo de recetas forman parte de la zona privada del usuario autenticado.
+
+**Cambios realizados:**
+- `js/main.js`: `/ingredientes` se registra ahora con `router.registerProtected` en lugar de `router.register`.
+- `js/login.js`: `cerrarSesion()` redirige a `#/inicio-sesion` si la vista actual es `/recetas` **o** `/ingredientes` (antes solo `/recetas`).
+- `README.md`: tabla del mapa de rutas actualizada, marcando `#/ingredientes` como ruta que requiere sesión.
+- `DECISIONES.md`: esta entrada documenta la decisión.
+
+**Ayuda de la IA:** Implementó los cambios en `js/main.js` y `js/login.js`, y actualizó las tablas de `README.md` y `DECISIONES.md`.

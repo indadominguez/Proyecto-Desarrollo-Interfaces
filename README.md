@@ -45,10 +45,12 @@ La aplicación ha sido convertida de una estructura multipágina (6 archivos `.h
 |------|-------|-------------------|
 | `#/inicio` | Inicio (bienvenida, ayuda, presupuesto, receta destacada) | No |
 | `#/contacto` | Contacto (formulario, mensajes enviados, cookie) | No |
-| `#/ingredientes` | Ingredientes (listado, buscador, filtros, ordenación, detalle) | No |
+| `#/ingredientes` | Ingredientes (listado, buscador, filtros, ordenación, detalle) | **Sí** (redirige a `#/inicio-sesion` si no hay sesión) |
 | `#/recetas` | Recetas (catálogo, ficha de detalle) | **Sí** (redirige a `#/inicio-sesion` si no hay sesión) |
 | `#/registro` | Registro (crear cuenta, lista de usuarios con edición/borrado) | No (accesible para nuevos usuarios; la gestión de otros usuarios se bloquea sin sesión) |
 | `#/inicio-sesion` | Inicio de sesión (acceso simulado, cierre de sesión) | No |
+
+> **Nota:** Con este hito la SPA queda funcionalmente completa. Los ajustes finos de usabilidad y mejoras funcionales (por ejemplo, la vista de Plan semanal pendiente desde el Hito 3) se abordarán en el **Hito 5**.
 
 ### Cómo poner el proyecto en marcha
 
