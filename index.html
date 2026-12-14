@@ -3,107 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio · EatBens</title>
+    <title>EatBens</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body data-page="inicio">
+<body>
 
+    <!-- ============================================================
+         CABECERA / BARRA LATERAL COMPARTIDA (todas las vistas)
+         ============================================================ -->
     <header class="barra-lateral">
         <p class="barra-lateral__marca">EatBens</p>
 
         <nav class="barra-lateral__navegacion" aria-label="Navegación principal">
             <ul class="barra-lateral__menu">
-                <li><a href="index.html" class="barra-lateral__enlace">Inicio</a></li>
-                <li><a href="ingredientes.html" class="barra-lateral__enlace">Ingredientes</a></li>
-                <li><a href="recetas.html" class="barra-lateral__enlace">Recetas</a></li>
-                <li><a href="registro.html" class="barra-lateral__enlace">Registro</a></li>
-                <li><a href="inicio-sesion.html" class="barra-lateral__enlace">Inicio de sesión</a></li>
-                <li><a href="contacto.html" class="barra-lateral__enlace">Contacto</a></li>
+                <li><a href="#/inicio" class="barra-lateral__enlace">Inicio</a></li>
+                <li><a href="#/ingredientes" class="barra-lateral__enlace">Ingredientes</a></li>
+                <li><a href="#/recetas" class="barra-lateral__enlace">Recetas</a></li>
+                <li><a href="#/registro" class="barra-lateral__enlace">Registro</a></li>
+                <li><a href="#/inicio-sesion" class="barra-lateral__enlace">Inicio de sesión</a></li>
+                <li><a href="#/contacto" class="barra-lateral__enlace">Contacto</a></li>
             </ul>
         </nav>
     </header>
 
+    <!-- ============================================================
+         CONTENIDO PRINCIPAL — una sección por vista (SPA)
+         ============================================================ -->
     <main class="contenido-principal">
-        <header class="cabecera-pagina">
-            <h1 class="cabecera-pagina__titulo">¿Qué cocinamos hoy?</h1>
-            <p class="cabecera-pagina__subtitulo">Elige cuánto quieres gastar y te proponemos una receta.</p>
-        </header>
 
-        <section class="bienvenida" aria-labelledby="titulo-bienvenida">
-            <h2 class="bienvenida__titulo" id="titulo-bienvenida">Tu cuenta en EatBens</h2>
-            <p class="bienvenida__texto">Crea tu cuenta para guardar tus recetas favoritas y sincronizar tu planificación semanal.</p>
-            <p class="bienvenida__acciones">
-                <a class="bienvenida__boton" href="registro.html">Crear cuenta</a>
-                <a class="bienvenida__enlace" href="inicio-sesion.html">Ya tengo cuenta</a>
-            </p>
-        </section>
+        <!-- Vista: Inicio -->
+        <section data-view="inicio" id="vista-inicio">
+            <header class="cabecera-pagina">
+                <h1 class="cabecera-pagina__titulo">¿Qué cocinamos hoy?</h1>
+                <p class="cabecera-pagina__subtitulo">Elige cuánto quieres gastar y te proponemos una receta.</p>
+            </header>
 
-        <section class="ayuda" aria-labelledby="titulo-ayuda">
-            <h2 class="ayuda__titulo" id="titulo-ayuda">Ayuda de EatBens</h2>
-            <pre id="contenido-ayuda" class="ayuda__texto">Cargando ayuda…</pre>
-        </section>
-
-        <section class="presupuesto">
-            <h2 class="presupuesto__titulo">Presupuesto por ración</h2>
-            <ul class="presupuesto__opciones">
-                <li>
-                    <button type="button">Sin límite</button></li>
-                <li>
-                    <button type="button">Ahorro: hasta 1,50 €</button></li>
-            </ul>
-            <p class="presupuesto__estado">Te quedan 12,50 € hoy para 3 comidas.</p>
-        </section>
-
-        <article class="receta-destacada">
-            <figure class="receta-destacada__figura">
-                <figcaption class="receta-destacada__leyenda">Imagen de la receta</figcaption>
-            </figure>
-            <h2 class="receta-destacada__titulo">Pasta carbonara económica con verduras</h2>
-            <p class="receta-destacada__datos">15 min · 380 kcal por ración · Dificultad baja · 1,20 € por ración</p>
-            <p class="receta-destacada__disponibilidad">Tienes los 3 ingredientes que necesitas.</p>
-            <p class="receta-destacada__acciones">
-                <button type="button">Cocinar ahora</button>
-                <a class="receta-destacada__enlace" href="recetas.html#receta-1">Ver receta</a>
-            </p>
-        </article>
-
-        <aside class="contenido-complementario">
-            <section class="resumen-semana">
-                <h2 class="resumen-semana__titulo">Esta semana</h2>
-                <p class="resumen-semana__datos">Semana 42 · 14 raciones programadas</p>
-                <p class="resumen-semana__acciones">
-                    <button type="button">Ver plan semanal</button></p>
+            <section class="bienvenida" aria-labelledby="titulo-bienvenida">
+                <h2 class="bienvenida__titulo" id="titulo-bienvenida">Tu cuenta en EatBens</h2>
+                <p class="bienvenida__texto">Crea tu cuenta para guardar tus recetas favoritas y sincronizar tu planificación semanal.</p>
+                <p class="bienvenida__acciones">
+                    <a class="bienvenida__boton" href="#/registro">Crear cuenta</a>
+                    <a class="bienvenida__enlace" href="#/inicio-sesion">Ya tengo cuenta</a>
+                </p>
             </section>
 
-            <section class="sugerencias">
-                <h2 class="sugerencias__titulo">Otras sugerencias</h2>
-                <ul class="sugerencias__lista">
-                    <li class="sugerencias__elemento">
-                        <h3 class="sugerencias__nombre">Desayuno rápido</h3>
-                        <p class="sugerencias__datos">10–15 min · 0,90 € por ración</p>
-                        <a class="sugerencias__enlace" href="recetas.html">Ver receta</a>
+            <section class="ayuda" aria-labelledby="titulo-ayuda">
+                <h2 class="ayuda__titulo" id="titulo-ayuda">Ayuda de EatBens</h2>
+                <pre id="contenido-ayuda" class="ayuda__texto">Cargando ayuda…</pre>
+            </section>
+
+            <section class="presupuesto">
+                <h2 class="presupuesto__titulo">Presupuesto por ración</h2>
+                <ul class="presupuesto__opciones">
+                    <li>
+                        <button type="button">Sin límite</button>
                     </li>
-                    <li class="sugerencias__elemento">
-                        <h3 class="sugerencias__nombre">Plato equilibrado</h3>
-                        <p class="sugerencias__datos">20 min · 1,30 € por ración</p>
-                        <a class="sugerencias__enlace" href="recetas.html">Ver receta</a>
-                    </li>
-                    <li class="sugerencias__elemento">
-                        <h3 class="sugerencias__nombre">Cena reconfortante</h3>
-                        <p class="sugerencias__datos">25 min · 1,10 € por ración</p>
-                        <a class="sugerencias__enlace" href="recetas.html">Ver receta</a>
+                    <li>
+                        <button type="button">Ahorro: hasta 1,50 €</button>
                     </li>
                 </ul>
+                <p class="presupuesto__estado">Te quedan 12,50 € hoy para 3 comidas.</p>
             </section>
 
-            <section class="despensa">
-                <h2 class="despensa__titulo">Tu despensa</h2>
-                <p class="despensa__aviso">3 ingredientes caducan en 48 h.</p>
-                <p class="despensa__acciones"><a class="despensa__enlace" href="ingredientes.html">Ver ingredientes</a></p>
-            </section>
-        </aside>
+            <article class="receta-destacada">
+                <figure class="receta-destacada__figura">
+                    <figcaption class="receta-destacada__leyenda">Imagen de la receta</figcaption>
+                </figure>
+                <h2 class="receta-destacada__titulo">Pasta carbonara económica con verduras</h2>
+                <p class="receta-destacada__datos">15 min · 380 kcal por ración · Dificultad baja · 1,20 € por ración</p>
+                <p class="receta-destacada__disponibilidad">Tienes los 3 ingredientes que necesitas.</p>
+                <p class="receta-destacada__acciones">
+                    <button type="button">Cocinar ahora</button>
+                    <a class="receta-destacada__enlace" href="#/recetas">Ver receta</a>
+                </p>
+            </article>
+
+            <aside class="contenido-complementario">
+                <section class="resumen-semana">
+                    <h2 class="resumen-semana__titulo">Esta semana</h2>
+                    <p class="resumen-semana__datos">Semana 42 · 14 raciones programadas</p>
+                    <p class="resumen-semana__acciones">
+                        <button type="button">Ver plan semanal</button>
+                    </p>
+                </section>
+
+                <section class="sugerencias">
+                    <h2 class="sugerencias__titulo">Otras sugerencias</h2>
+                    <ul class="sugerencias__lista">
+                        <li class="sugerencias__elemento">
+                            <h3 class="sugerencias__nombre">Desayuno rápido</h3>
+                            <p class="sugerencias__datos">10–15 min · 0,90 € por ración</p>
+                            <a class="sugerencias__enlace" href="#/recetas">Ver receta</a>
+                        </li>
+                        <li class="sugerencias__elemento">
+                            <h3 class="sugerencias__nombre">Plato equilibrado</h3>
+                            <p class="sugerencias__datos">20 min · 1,30 € por ración</p>
+                            <a class="sugerencias__enlace" href="#/recetas">Ver receta</a>
+                        </li>
+                        <li class="sugerencias__elemento">
+                            <h3 class="sugerencias__nombre">Cena reconfortante</h3>
+                            <p class="sugerencias__datos">25 min · 1,10 € por ración</p>
+                            <a class="sugerencias__enlace" href="#/recetas">Ver receta</a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="despensa">
+                    <h2 class="despensa__titulo">Tu despensa</h2>
+                    <p class="despensa__aviso">3 ingredientes caducan en 48 h.</p>
+                    <p class="despensa__acciones"><a class="despensa__enlace" href="#/ingredientes">Ver ingredientes</a></p>
+                </section>
+            </aside>
+        </section>
+
+        <!-- Vista: Ingredientes (esqueleto, se completa en Fase 2/3) -->
+        <section data-view="ingredientes" id="vista-ingredientes" hidden>
+            <header class="cabecera-pagina">
+                <h1 class="cabecera-pagina__titulo">Ingredientes</h1>
+                <p class="cabecera-pagina__subtitulo">Consulta el stock de tu despensa y la información nutricional de cada alimento.</p>
+            </header>
+            <p>Vista de ingredientes en migración. Se completa en la siguiente fase.</p>
+        </section>
+
+        <!-- Vista: Recetas (esqueleto, se completa en Fase 2/3) -->
+        <section data-view="recetas" id="vista-recetas" hidden>
+            <header class="cabecera-pagina">
+                <h1 class="cabecera-pagina__titulo">Recetas</h1>
+                <p class="cabecera-pagina__subtitulo">Explora el catálogo y consulta el tiempo, el coste y los ingredientes de cada plato.</p>
+            </header>
+            <p>Vista de recetas en migración. Se completa en la siguiente fase.</p>
+        </section>
+
+        <!-- Vista: Registro (esqueleto, se completa en Fase 3) -->
+        <section data-view="registro" id="vista-registro" hidden>
+            <header class="cabecera-pagina">
+                <h1 class="cabecera-pagina__titulo">Registro</h1>
+                <p class="cabecera-pagina__subtitulo">Crea tu cuenta para guardar tus recetas favoritas y sincronizar tu planificación semanal.</p>
+            </header>
+            <p>Vista de registro en migración. Se completa en la siguiente fase.</p>
+        </section>
+
+        <!-- Vista: Inicio de sesión (esqueleto, se completa en Fase 3) -->
+        <section data-view="inicio-sesion" id="vista-inicio-sesion" hidden>
+            <header class="cabecera-pagina">
+                <h1 class="cabecera-pagina__titulo">Inicio de sesión</h1>
+                <p class="cabecera-pagina__subtitulo">Accede a tu cuenta para guardar recetas y sincronizar tu planificación.</p>
+            </header>
+            <p>Vista de inicio de sesión en migración. Se completa en la siguiente fase.</p>
+        </section>
+
+        <!-- Vista: Contacto (esqueleto, se completa en Fase 2/3) -->
+        <section data-view="contacto" id="vista-contacto" hidden>
+            <header class="cabecera-pagina">
+                <h1 class="cabecera-pagina__titulo">Contacto</h1>
+                <p class="cabecera-pagina__subtitulo">Cuéntanos qué necesitas para planificar tus menús, ajustar el presupuesto por ración o gestionar tu despensa.</p>
+            </header>
+            <p>Vista de contacto en migración. Se completa en la siguiente fase.</p>
+        </section>
+
     </main>
 
+    <!-- ============================================================
+         PIE LATERAL COMPARTIDO (todas las vistas)
+         ============================================================ -->
     <footer class="pie-lateral">
         <p class="pie-lateral__autor">Irene Flores</p>
         <p class="pie-lateral__ajustes"><a class="pie-lateral__enlace" href="#">Ajustes</a></p>
